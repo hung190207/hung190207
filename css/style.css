@@ -1,186 +1,2734 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap');
+
 /* Portfolio: white-paper / violet-ink, Sakuga-inspired UI. */
 :root {
   color-scheme: light;
-  --ink:#1d1a49; --ink-deep:#10103f; --muted:#77729f;
-  --background:#fbfaff; --surface:#ffffff; --surface-2:#f4f1ff;
-  --violet:#9083ed; --violet-mid:#ad9df7; --violet-light:#e9e4ff;
-  --line:#ded7fa; --line-strong:#271d60; --pink:#ff8dce;
-  --shadow:7px 7px 0 #d2c7ff;
-  --sk-ink:#211951; --sk-card:#fff; --sk-pri:#9586ec; --sk-acc:#ff80c9;
-  --sk-fill:#a194f2; --sk-r:14px; --sk-bw:3px; --sk-btn-line:#221952;
-  --sk-btn-sh:7px 7px 0 #bcb0ff; --sk-alt-line:#211951; --sk-alt-sh:5px 5px 0 #d8ceff;
-  font-family:'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --ink: #1d1a49;
+  --ink-deep: #10103f;
+  --muted: #77729f;
+  --background: #fbfaff;
+  --surface: #ffffff;
+  --surface-2: #f4f1ff;
+  --violet: #9083ed;
+  --violet-mid: #ad9df7;
+  --violet-light: #e9e4ff;
+  --line: #ded7fa;
+  --line-strong: #271d60;
+  --pink: #ff8dce;
+  --shadow: 7px 7px 0 #d2c7ff;
+  --sk-ink: #211951;
+  --sk-card: #fff;
+  --sk-pri: #9586ec;
+  --sk-acc: #ff80c9;
+  --sk-fill: #a194f2;
+  --sk-r: 14px;
+  --sk-bw: 3px;
+  --sk-btn-line: #221952;
+  --sk-btn-sh: 7px 7px 0 #bcb0ff;
+  --sk-alt-line: #211951;
+  --sk-alt-sh: 5px 5px 0 #d8ceff;
+  font-family: 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 }
+
 html[data-theme="dark"] {
-  color-scheme:dark; --ink:#f7f3ff; --ink-deep:#fff; --muted:#aea7d0;
-  --background:#15132a; --surface:#231f40; --surface-2:#292346;
-  --violet:#aea0ff; --violet-mid:#9589eb; --violet-light:#3a3261;
-  --line:#534a78; --line-strong:#c4b7ff; --shadow:7px 7px 0 #55468d;
-  --sk-ink:#f1ecff; --sk-card:#221e41; --sk-btn-line:#c8bcff;
-  --sk-btn-sh:7px 7px 0 #57479b; --sk-alt-line:#b9abff; --sk-alt-sh:5px 5px 0 #3e3265;
+  color-scheme: dark;
+  --ink: #f7f3ff;
+  --ink-deep: #fff;
+  --muted: #aea7d0;
+  --background: #15132a;
+  --surface: #231f40;
+  --surface-2: #292346;
+  --violet: #aea0ff;
+  --violet-mid: #9589eb;
+  --violet-light: #3a3261;
+  --line: #534a78;
+  --line-strong: #c4b7ff;
+  --shadow: 7px 7px 0 #55468d;
+  --sk-ink: #f1ecff;
+  --sk-card: #221e41;
+  --sk-btn-line: #c8bcff;
+  --sk-btn-sh: 7px 7px 0 #57479b;
+  --sk-alt-line: #b9abff;
+  --sk-alt-sh: 5px 5px 0 #3e3265;
 }
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:105px}
-body{margin:0; background:var(--background); color:var(--ink);font-family:inherit;line-height:1.64;transition:background .25s,color .25s;overflow-x:hidden}
-body:not(.cv-page){background-image:radial-gradient(circle at 88% 6%,rgba(177,157,255,.19),transparent 24%),radial-gradient(circle at 7% 58%,rgba(210,193,255,.14),transparent 23%)}
-a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}a,button{touch-action:manipulation}button:focus-visible,a:focus-visible,sakuga-button:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
-p,h1,h2,h3,h4{margin-top:0}h1,h2,h3,h4{line-height:1.16}
-[hidden]{display:none!important}
-::selection{background:#d4c8ff;color:#170d46}
-.shell{width:min(1190px,calc(100% - 52px));margin:0 auto}
-.reading-progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;background:linear-gradient(90deg,#8c74e9,#ff91c9);z-index:81;box-shadow:0 1px 10px #d2b9f7}
-.spotlight{position:fixed;width:350px;height:350px;left:-300px;top:-300px;transform:translate(-50%,-50%);pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(187,177,250,.12),transparent 65%)}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 105px
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font-family: inherit;
+  line-height: 1.64;
+  transition: background .25s, color .25s;
+  overflow-x: hidden
+}
+
+body:not(.cv-page) {
+  background-image: radial-gradient(circle at 88% 6%, rgba(177, 157, 255, .19), transparent 24%), radial-gradient(circle at 7% 58%, rgba(210, 193, 255, .14), transparent 23%)
+}
+
+a {
+  color: inherit;
+  text-decoration: none
+}
+
+button {
+  font: inherit;
+  cursor: pointer
+}
+
+a,
+button {
+  touch-action: manipulation
+}
+
+button:focus-visible,
+a:focus-visible,
+sakuga-button:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 4px
+}
+
+p,
+h1,
+h2,
+h3,
+h4 {
+  margin-top: 0
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.16
+}
+
+[hidden] {
+  display: none !important
+}
+
+::selection {
+  background: #d4c8ff;
+  color: #170d46
+}
+
+.shell {
+  width: min(1190px, calc(100% - 52px));
+  margin: 0 auto
+}
+
+.reading-progress {
+  position: fixed;
+  inset: 0 auto auto 0;
+  height: 4px;
+  width: 0;
+  background: linear-gradient(90deg, #8c74e9, #ff91c9);
+  z-index: 81;
+  box-shadow: 0 1px 10px #d2b9f7
+}
+
+.spotlight {
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  left: -300px;
+  top: -300px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle, rgba(187, 177, 250, .12), transparent 65%)
+}
+
 /* Sticky header and navigation */
-.site-header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--surface) 93%,transparent);border-bottom:2px solid var(--line-strong);backdrop-filter:blur(16px)}
-.nav-wrap{display:flex;align-items:center;gap:22px;min-height:80px}
-.brand{display:inline-flex;align-items:center;gap:10px;font-family:'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-weight:800;font-size:16px;white-space:nowrap;letter-spacing:-.5px}
-.brand-mark{display:grid;place-items:center;width:41px;height:41px;color:var(--ink-deep);border:3px solid var(--line-strong);border-radius:11px;background:var(--violet-light);box-shadow:4px 4px 0 var(--violet);font-size:22px}
-.brand-suffix{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:1.3px}
-.main-nav{display:flex;align-items:center;gap:5px;margin-left:auto}
-.main-nav a{font-size:12px;font-weight:800;letter-spacing:.01em;padding:9px 12px;border-radius:10px;transition:background .2s,transform .2s}
-.main-nav a:hover,.main-nav a.is-current{background:var(--violet-light);color:var(--ink-deep);transform:translateY(-2px)}
-.nav-tools{display:flex;align-items:center;gap:12px}.utility-btn{display:grid;place-items:center;width:40px;height:39px;background:var(--surface);color:var(--ink);border:2px solid var(--line-strong);border-radius:12px;box-shadow:3px 3px 0 var(--violet-light)}
-.utility-btn:hover{transform:translateY(-2px);box-shadow:4px 5px 0 var(--violet)}
-.resume-link{display:inline-flex;align-items:center;gap:11px;white-space:nowrap;border:2.5px solid var(--line-strong);background:var(--violet-light);padding:9px 15px;border-radius:12px;box-shadow:4px 4px 0 var(--violet);font-size:12px;font-weight:800;transition:transform .18s,box-shadow .18s}
-.resume-link:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--violet)}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: color-mix(in srgb, var(--surface) 93%, transparent);
+  border-bottom: 2px solid var(--line-strong);
+  backdrop-filter: blur(16px)
+}
+
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 80px
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  white-space: nowrap;
+  letter-spacing: -.5px
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  color: var(--ink-deep);
+  border: 3px solid var(--line-strong);
+  border-radius: 11px;
+  background: var(--violet-light);
+  box-shadow: 4px 4px 0 var(--violet);
+  font-size: 22px
+}
+
+.brand-suffix {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 1.3px
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto
+}
+
+.main-nav a {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .01em;
+  padding: 9px 12px;
+  border-radius: 10px;
+  transition: background .2s, transform .2s
+}
+
+.main-nav a:hover,
+.main-nav a.is-current {
+  background: var(--violet-light);
+  color: var(--ink-deep);
+  transform: translateY(-2px)
+}
+
+.nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px
+}
+
+.utility-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 39px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--violet-light)
+}
+
+.utility-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 5px 0 var(--violet)
+}
+
+.resume-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  white-space: nowrap;
+  border: 2.5px solid var(--line-strong);
+  background: var(--violet-light);
+  padding: 9px 15px;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--violet);
+  font-size: 12px;
+  font-weight: 800;
+  transition: transform .18s, box-shadow .18s
+}
+
+.resume-link:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--violet)
+}
+
 /* Hero: editorial split + paper technical card */
-.hero{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:55px;min-height:700px;align-items:center;padding-top:75px;padding-bottom:98px}
-.hero-backdrop{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden;opacity:.88}
-.fantasy-landscape{display:none}.hero-backdrop::before{content:'';position:absolute;right:-9%;top:3%;width:54%;aspect-ratio:1;border:1px solid var(--line);border-radius:50%;box-shadow:0 0 0 26px color-mix(in srgb,var(--line) 40%,transparent),0 0 0 53px color-mix(in srgb,var(--line) 24%,transparent)}
-.hero-backdrop::after{content:'';position:absolute;left:1%;top:25px;width:115px;height:90px;background:radial-gradient(var(--violet) 1px,transparent 1.8px) 0 0 / 13px 13px;opacity:.45}
-.halo,.hero-emblem,.hero-corner{position:absolute;color:var(--violet);font-size:32px}.halo-one{top:10%;right:6%;width:10px;height:10px;border:2px solid var(--violet);border-radius:50%}.halo-two{top:80%;right:49%;width:35px;height:35px;border:2px dashed var(--violet);border-radius:50%}.hero-emblem{right:18%;top:10%;font-size:75px;color:var(--violet-light)}.hero-corner{right:2%;bottom:13%}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;font-family:'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;text-transform:uppercase;letter-spacing:2.1px;font-size:11px;font-weight:800;color:var(--muted)}
-.pulse-dot{width:9px;height:9px;background:var(--violet);border-radius:50%;box-shadow:0 0 0 5px var(--violet-light);animation:pulse 2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 10px transparent}}
-.hero-intro{font-weight:700;color:var(--muted);margin:0 0 8px;font-size:17px}
-.hero h1{font-family:'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-size:clamp(58px,6.7vw,99px);font-weight:700;letter-spacing:-6px;line-height:.99;margin:0 0 22px;color:var(--ink-deep);text-wrap:balance}
-.hero h1 span{color:#8f7be6;font-style:italic;text-shadow:4px 4px 0 #e0d6ff}
-.hero-role{font-size:20px;font-weight:800;letter-spacing:-.3px;margin:0 0 13px}.hero-role em{font-style:normal;color:#8a78e4}
-.hero-description{color:var(--muted);max-width:490px;margin:0 0 29px;font-size:15px;line-height:1.8}
-.hero-actions,.contact-actions{display:flex;align-items:center;flex-wrap:wrap;gap:15px}
-.button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:49px;padding:11px 21px;font-size:13px;font-weight:800;border:2.5px solid var(--line-strong);border-radius:13px;box-shadow:6px 6px 0 var(--violet-mid);transition:transform .15s cubic-bezier(.2,.8,.2,1),box-shadow .15s;background:var(--surface);color:var(--ink-deep);white-space:nowrap}
-.button:hover{transform:translate(-3px,-3px) rotate(-1deg);box-shadow:9px 9px 0 var(--violet-mid)}.button:active{transform:translate(3px,3px) scale(.95);box-shadow:1px 1px 0 var(--violet-mid)}.button-primary{background:var(--violet-light)}.button-outline{background:var(--surface)}
-.hero-micro{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:43px;color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.15px}.hero-micro>span{display:inline-flex;align-items:center;gap:8px}.micro-line{width:23px;height:2px;background:var(--violet)}
-.hero-interactive{position:relative;margin:10px 8px 16px 0;border:3px solid var(--line-strong);border-radius:21px;background:var(--surface);box-shadow:11px 11px 0 var(--violet-mid);min-height:475px;transform:rotate(1deg);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.hero-interactive:hover{transform:rotate(0) translate(-3px,-4px);box-shadow:14px 15px 0 var(--violet-mid)}
-.hero-interactive::before{content:'TECHNICAL NOTE  /  001';position:absolute;z-index:3;top:-16px;right:28px;padding:3px 12px;background:var(--violet-light);border:2px solid var(--line-strong);border-radius:5px;color:var(--ink-deep);font-size:9px;letter-spacing:1.4px;font-weight:800}
-.terminal-top,.terminal-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 18px;border-bottom:2px solid var(--line);font:700 10px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:.7px;color:var(--muted)}.terminal-bottom{border-top:2px solid var(--line);border-bottom:0;font-size:9px}.terminal-bottom strong{color:var(--ink)}
-.terminal-dots{display:flex;gap:9px;font-size:15px;color:var(--violet)}.terminal-signal{font-size:9px}
-.terminal-content{position:relative;min-height:375px;padding:34px 27px 175px;background-image:linear-gradient(to right,rgba(171,160,240,.12) 1px,transparent 1px),linear-gradient(to bottom,rgba(171,160,240,.12) 1px,transparent 1px);background-size:23px 23px}
-.terminal-comment{font-family:'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:2px;margin:0 0 12px}
-.terminal-prompt{font:700 clamp(21px,2vw,30px) 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:-1.4px;margin:0 0 12px}.terminal-prompt>span:first-child{color:var(--violet)}.terminal-caret{color:var(--pink);animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
-.terminal-description{color:var(--muted);line-height:1.7;font-size:13px;min-height:44px;max-width:370px;margin-bottom:22px}
-.focus-controls{position:relative;z-index:5;display:flex;flex-wrap:wrap;gap:8px}.focus-chip{padding:8px 12px;border:2px solid var(--line-strong);border-radius:11px;font-size:11px;font-weight:800;background:var(--surface);color:var(--ink);box-shadow:3px 3px 0 var(--violet-light)}.focus-chip.is-active{background:var(--violet-light);box-shadow:3px 3px 0 var(--violet)}
-.terminal-orbit{position:absolute;bottom:1px;right:28px;width:210px;height:186px;display:grid;place-items:center}.orbit-ring{position:absolute;border:2px dashed var(--violet-mid);width:156px;height:156px;border-radius:50%;transform:rotateX(58deg) rotate(-23deg)}.orbit-b{width:118px;height:118px;border-style:solid;opacity:.6;transform:rotateY(62deg) rotate(28deg)}.orbit-core{width:90px;height:90px;border:3px solid var(--line-strong);border-radius:26px;display:grid;place-items:center;background:linear-gradient(155deg,var(--violet-light),var(--surface));box-shadow:8px 8px 0 var(--violet-mid);font:bold 42px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color:var(--ink-deep);transform:rotate(-9deg)}.orbit-node{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--pink);border:2px solid var(--line-strong);top:30px;right:20px}.node-2{bottom:25px;left:10px;top:auto;right:auto;background:var(--violet)}
-.scroll-indicator{position:absolute;bottom:19px;left:0;display:flex;align-items:center;gap:15px;color:var(--muted);letter-spacing:2.1px;font-weight:800;font-size:10px}.scroll-line{display:block;width:43px;height:2px;background:var(--violet)}
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  gap: 55px;
+  min-height: 700px;
+  align-items: center;
+  padding-top: 75px;
+  padding-bottom: 98px
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+  opacity: .88
+}
+
+.fantasy-landscape {
+  display: none
+}
+
+.hero-backdrop::before {
+  content: '';
+  position: absolute;
+  right: -9%;
+  top: 3%;
+  width: 54%;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  box-shadow: 0 0 0 26px color-mix(in srgb, var(--line) 40%, transparent), 0 0 0 53px color-mix(in srgb, var(--line) 24%, transparent)
+}
+
+.hero-backdrop::after {
+  content: '';
+  position: absolute;
+  left: 1%;
+  top: 25px;
+  width: 115px;
+  height: 90px;
+  background: radial-gradient(var(--violet) 1px, transparent 1.8px) 0 0 / 13px 13px;
+  opacity: .45
+}
+
+.halo,
+.hero-emblem,
+.hero-corner {
+  position: absolute;
+  color: var(--violet);
+  font-size: 32px
+}
+
+.halo-one {
+  top: 10%;
+  right: 6%;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--violet);
+  border-radius: 50%
+}
+
+.halo-two {
+  top: 80%;
+  right: 49%;
+  width: 35px;
+  height: 35px;
+  border: 2px dashed var(--violet);
+  border-radius: 50%
+}
+
+.hero-emblem {
+  right: 18%;
+  top: 10%;
+  font-size: 75px;
+  color: var(--violet-light)
+}
+
+.hero-corner {
+  right: 2%;
+  bottom: 13%
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-family: 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2.1px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted)
+}
+
+.pulse-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--violet);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--violet-light);
+  animation: pulse 2s infinite
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 10px transparent
+  }
+}
+
+.hero-intro {
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0 0 8px;
+  font-size: 17px
+}
+
+.hero h1 {
+  font-family: 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(58px, 6.7vw, 99px);
+  font-weight: 700;
+  letter-spacing: -6px;
+  line-height: .99;
+  margin: 0 0 22px;
+  color: var(--ink-deep);
+  text-wrap: balance
+}
+
+.hero h1 span {
+  color: #8f7be6;
+  font-style: italic;
+  text-shadow: 4px 4px 0 #e0d6ff
+}
+
+.hero-role {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.3px;
+  margin: 0 0 13px
+}
+
+.hero-role em {
+  font-style: normal;
+  color: #8a78e4
+}
+
+.hero-description {
+  color: var(--muted);
+  max-width: 490px;
+  margin: 0 0 29px;
+  font-size: 15px;
+  line-height: 1.8
+}
+
+.hero-actions,
+.contact-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 49px;
+  padding: 11px 21px;
+  font-size: 13px;
+  font-weight: 800;
+  border: 2.5px solid var(--line-strong);
+  border-radius: 13px;
+  box-shadow: 6px 6px 0 var(--violet-mid);
+  transition: transform .15s cubic-bezier(.2, .8, .2, 1), box-shadow .15s;
+  background: var(--surface);
+  color: var(--ink-deep);
+  white-space: nowrap
+}
+
+.button:hover {
+  transform: translate(-3px, -3px) rotate(-1deg);
+  box-shadow: 9px 9px 0 var(--violet-mid)
+}
+
+.button:active {
+  transform: translate(3px, 3px) scale(.95);
+  box-shadow: 1px 1px 0 var(--violet-mid)
+}
+
+.button-primary {
+  background: var(--violet-light)
+}
+
+.button-outline {
+  background: var(--surface)
+}
+
+.hero-micro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 43px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.15px
+}
+
+.hero-micro>span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px
+}
+
+.micro-line {
+  width: 23px;
+  height: 2px;
+  background: var(--violet)
+}
+
+.hero-interactive {
+  position: relative;
+  margin: 10px 8px 16px 0;
+  border: 3px solid var(--line-strong);
+  border-radius: 21px;
+  background: var(--surface);
+  box-shadow: 11px 11px 0 var(--violet-mid);
+  min-height: 475px;
+  transform: rotate(1deg);
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .35s
+}
+
+.hero-interactive:hover {
+  transform: rotate(0) translate(-3px, -4px);
+  box-shadow: 14px 15px 0 var(--violet-mid)
+}
+
+.hero-interactive::before {
+  content: 'TECHNICAL NOTE  /  001';
+  position: absolute;
+  z-index: 3;
+  top: -16px;
+  right: 28px;
+  padding: 3px 12px;
+  background: var(--violet-light);
+  border: 2px solid var(--line-strong);
+  border-radius: 5px;
+  color: var(--ink-deep);
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  font-weight: 800
+}
+
+.terminal-top,
+.terminal-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 15px 18px;
+  border-bottom: 2px solid var(--line);
+  font: 700 10px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: .7px;
+  color: var(--muted)
+}
+
+.terminal-bottom {
+  border-top: 2px solid var(--line);
+  border-bottom: 0;
+  font-size: 9px
+}
+
+.terminal-bottom strong {
+  color: var(--ink)
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 9px;
+  font-size: 15px;
+  color: var(--violet)
+}
+
+.terminal-signal {
+  font-size: 9px
+}
+
+.terminal-content {
+  position: relative;
+  min-height: 375px;
+  padding: 34px 27px 175px;
+  background-image: linear-gradient(to right, rgba(171, 160, 240, .12) 1px, transparent 1px), linear-gradient(to bottom, rgba(171, 160, 240, .12) 1px, transparent 1px);
+  background-size: 23px 23px
+}
+
+.terminal-comment {
+  font-family: 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin: 0 0 12px
+}
+
+.terminal-prompt {
+  font: 700 clamp(21px, 2vw, 30px) 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: -1.4px;
+  margin: 0 0 12px
+}
+
+.terminal-prompt>span:first-child {
+  color: var(--violet)
+}
+
+.terminal-caret {
+  color: var(--pink);
+  animation: blink 1s steps(1) infinite
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0
+  }
+}
+
+.terminal-description {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 13px;
+  min-height: 44px;
+  max-width: 370px;
+  margin-bottom: 22px
+}
+
+.focus-controls {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px
+}
+
+.focus-chip {
+  padding: 8px 12px;
+  border: 2px solid var(--line-strong);
+  border-radius: 11px;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--violet-light)
+}
+
+.focus-chip.is-active {
+  background: var(--violet-light);
+  box-shadow: 3px 3px 0 var(--violet)
+}
+
+.terminal-orbit {
+  position: absolute;
+  bottom: 1px;
+  right: 28px;
+  width: 210px;
+  height: 186px;
+  display: grid;
+  place-items: center
+}
+
+.orbit-ring {
+  position: absolute;
+  border: 2px dashed var(--violet-mid);
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  transform: rotateX(58deg) rotate(-23deg)
+}
+
+.orbit-b {
+  width: 118px;
+  height: 118px;
+  border-style: solid;
+  opacity: .6;
+  transform: rotateY(62deg) rotate(28deg)
+}
+
+.orbit-core {
+  width: 90px;
+  height: 90px;
+  border: 3px solid var(--line-strong);
+  border-radius: 26px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(155deg, var(--violet-light), var(--surface));
+  box-shadow: 8px 8px 0 var(--violet-mid);
+  font: bold 42px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink-deep);
+  transform: rotate(-9deg)
+}
+
+.orbit-node {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pink);
+  border: 2px solid var(--line-strong);
+  top: 30px;
+  right: 20px
+}
+
+.node-2 {
+  bottom: 25px;
+  left: 10px;
+  top: auto;
+  right: auto;
+  background: var(--violet)
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 19px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--muted);
+  letter-spacing: 2.1px;
+  font-weight: 800;
+  font-size: 10px
+}
+
+.scroll-line {
+  display: block;
+  width: 43px;
+  height: 2px;
+  background: var(--violet)
+}
+
 /* Section infrastructure */
-.section{padding-top:80px;padding-bottom:92px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px}.section-heading h2{font:700 clamp(36px,4.5vw,59px)/1.08 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:-2.3px;color:var(--ink-deep);margin:0}.section-number{color:var(--violet)}.section-aside{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}.muted{margin-bottom:10px}.chapter-rule{display:flex;align-items:center;gap:12px;color:var(--violet);margin:20px 0 37px}.chapter-rule::before,.chapter-rule::after{content:'';height:2px;flex:1;background:var(--line)}.chapter-rule::after{flex:0 0 50px}
-.about-grid{display:grid;grid-template-columns:1.18fr 1fr;gap:48px}.about-story{padding:4px 0}.about-story .lead{font:700 clamp(24px,2.7vw,35px)/1.35 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:-1px}.about-story .lead span{color:#8b76e5}.about-story>p:not(.lead){max-width:580px;color:var(--muted);font-size:15px;line-height:1.9}.inline-link{display:inline-block;margin-top:14px;color:var(--ink-deep);font-size:13px;font-weight:800;border-bottom:2px solid var(--violet);padding-bottom:4px}.inline-link:hover{color:#8e7aec}
-.facts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.fact-card{border:2px solid var(--line);border-radius:17px;padding:20px 21px;background:var(--surface);box-shadow:5px 5px 0 var(--violet-light);min-height:146px;transition:transform .2s}.fact-card:hover{transform:translateY(-4px)}.fact-card:first-child{grid-column:span 2;min-height:116px}.fact-label,.fact-detail{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.1px}.fact-card strong{display:block;font:700 22px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:-.65px;margin:12px 0 8px}.fact-card .fact-number{font-size:36px;margin:3px 0 4px}.period{color:#9175ee}
-.section-projects{background:color-mix(in srgb,var(--violet-light) 40%,var(--background));border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
-.project-filters,.repo-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}.filter{display:inline-flex;align-items:center;border:2px solid var(--line-strong);border-radius:12px;color:var(--ink);background:var(--surface);padding:9px 17px;font-size:12px;font-weight:800;box-shadow:3px 3px 0 var(--violet-light);transition:transform .16s,box-shadow .16s}.filter:hover{transform:translateY(-2px);box-shadow:4px 6px 0 var(--violet-mid)}.filter.is-active{background:var(--violet-light);box-shadow:4px 4px 0 var(--violet)}
-.project-list{display:grid;gap:26px}.project-card{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:2.5px solid var(--line-strong);border-radius:23px;box-shadow:9px 9px 0 var(--violet-light);transition:box-shadow .22s,transform .22s;overflow:visible;min-height:355px}.project-card:hover{box-shadow:12px 13px 0 var(--violet-mid);transform:translate(-2px,-3px)}
-.project-visual{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:19px 0 0 19px;min-height:355px}
-.visual-vietnam{background:linear-gradient(145deg,#bbaefa,#e9e1ff 65%,#c1e8f8)}.browser-mock{width:83%;height:72%;border:3px solid #231a50;border-radius:16px;background:#f9f9ff;box-shadow:10px 12px 0 #8e80d2;overflow:hidden;transform:rotate(-3deg)}.browser-bar{display:flex;align-items:center;gap:12px;background:#251b56;color:#ebddff;padding:9px 12px;font-size:10px;font-weight:700}.browser-dots{display:flex;gap:4px}.browser-dots i{display:block;width:7px;height:7px;background:#d9c8ff;border-radius:50%}.vn-scene{padding:25px 13px;text-align:center;position:relative;background:radial-gradient(circle at 45% 60%,#ffffff 0%,#e3deff 65%);height:calc(100% - 34px)}.vn-heading{font:900 24px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:-1.5px;color:#271c55}.vn-heading span{color:#8f77d6}.vn-scene p{font:700 9px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:1.2px;color:#6b5c91}.vn-options{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:22px auto 0;max-width:325px}.vn-options span{display:grid;place-items:center;background:#fff;border:2px solid #9e92d9;border-radius:9px;padding:9px 3px;font-size:19px}.vn-options small{font:700 7px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color:#5a478b}.vn-spark{position:absolute;right:15px;top:36px;color:#a88dee;font-size:39px}
-.visual-moon{background:radial-gradient(circle at 51% 38%,#9ba8e9,#423e89 45%,#221d55 85%)}.starfield{position:absolute;inset:0;color:#e5dfff}.star{position:absolute;font-size:19px}.s1{top:18%;left:20%}.s2{top:15%;right:27%}.s3{top:35%;left:13%}.s4{top:67%;right:20%}.s5{top:77%;left:18%}.s6{top:24%;right:18%}.moon-art{width:166px;height:166px;position:absolute;top:16%;border-radius:50%;background:linear-gradient(145deg,#fff,#bdc4ff 58%,#8687d7);box-shadow:0 0 42px #dcdcff,0 0 95px #b5bbff80}.ascii-figures{position:absolute;top:47%;font:700 17px/1.2 monospace;color:#eadcff;text-shadow:0 0 17px #faf7ff;text-align:center}.moon-ground{position:absolute;bottom:20%;white-space:nowrap;font-size:22px;letter-spacing:5px;color:#bcdcff}.visual-signature{position:absolute;bottom:16px;left:21px;font:700 9px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:2px;color:#e8e0ff}
-.project-info{padding:33px 37px;display:flex;flex-direction:column;align-items:start}.project-top{width:100%;display:flex;justify-content:space-between;color:var(--muted);font:800 10px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:1.2px}.project-type{border:1px solid var(--line);border-radius:20px;padding:4px 10px}.project-info h3{font:700 clamp(27px,3vw,37px) 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:-1.5px;margin:23px 0 15px}.project-info p{color:var(--muted);font-size:14px;line-height:1.8;margin:0 0 15px}.tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}.tag-row span,.skills-list span{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:10px;font-weight:800;color:var(--ink)}.project-visit{margin-top:auto;display:flex;gap:20px;align-items:center;color:var(--ink-deep);font-weight:900;font-size:13px;border-bottom:2px solid var(--violet);padding-bottom:4px}.project-live-link:hover{color:#8168dd}.source-link{font-size:11px;color:var(--muted);margin-top:8px}.source-link:hover{text-decoration:underline}.frame-corner{display:none}
-.journey-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:20px}.education-panel,.skills-panel{border:2px solid var(--line);border-radius:20px;background:var(--surface);padding:28px 30px;box-shadow:7px 7px 0 var(--violet-light)}.panel-meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font:800 10px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:1.1px;margin-bottom:27px}.timeline{padding-left:22px;border-left:2px solid var(--violet);position:relative}.timeline-node{position:absolute;left:-7px;top:1px;width:13px;height:13px;background:var(--violet);border:2px solid var(--line-strong);border-radius:50%}.timeline h3{font:700 24px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;margin:0 0 7px}.timeline p{font-size:13px;color:var(--muted);margin:0 0 12px}.timeline-description{line-height:1.8}.skill-groups{display:grid;gap:17px}.skill-group h4{font-size:10px;letter-spacing:1.4px;color:var(--muted);margin:0 0 11px}.skills-list{display:flex;flex-wrap:wrap;gap:6px}.skills-note{font-size:11px;color:var(--muted);margin:20px 0 0;line-height:1.8}
-.repository-section{background:color-mix(in srgb,var(--surface-2) 45%,var(--background));border-top:2px solid var(--line);border-bottom:2px solid var(--line)}.archive-intro{color:var(--muted);max-width:760px;font-size:14px;line-height:1.8;margin:0 0 25px}.repo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.repo-card{min-height:254px;display:flex;flex-direction:column;padding:24px;background:var(--surface);border:2px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--violet-light);transition:transform .2s,box-shadow .2s}.repo-card:hover{transform:translate(-2px,-4px);box-shadow:8px 9px 0 var(--violet-mid)}.repo-card-top,.repo-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:9px}.repo-number,.repo-kicker{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.7px}.repo-kicker{text-align:right}.repo-card h3{font:700 19px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;margin:26px 0 10px;letter-spacing:-.5px;overflow-wrap:anywhere}.repo-card>p{font-size:12.5px;line-height:1.65;color:var(--muted);margin:0 0 22px}.repo-card-bottom{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:10px}.repo-tech{color:var(--muted)}.repo-card a{font-size:11px;font-weight:800;border-bottom:2px solid var(--violet)}.archive-footer{display:flex;justify-content:space-between;gap:16px;align-items:center;font-size:11px;color:var(--muted);margin-top:24px}.archive-footer .inline-link{margin-top:0}
-.contact-section{padding-top:100px;padding-bottom:100px}.contact-card{position:relative;overflow:hidden;border:3px solid var(--line-strong);border-radius:25px;background:var(--surface);box-shadow:11px 11px 0 var(--violet-light);padding:54px 62px}.contact-shape{position:absolute;right:-30px;top:-90px;width:340px;height:340px;border:2px dashed var(--violet-mid);border-radius:50%;opacity:.45;pointer-events:none}.contact-shape::after{content:'✦';position:absolute;right:90px;top:130px;font-size:88px;color:var(--violet)}.contact-card h2{font:700 clamp(38px,5vw,60px) 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:-2px;max-width:600px;margin:0 0 17px}.contact-card>p:not(.eyebrow):not(.copy-feedback){font-size:14px;color:var(--muted);max-width:600px;line-height:1.8}.contact-actions{margin-top:28px}.copy-feedback{font-size:11px;color:var(--muted);margin-top:20px}.site-footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px 0;border-top:2px solid var(--line);color:var(--muted);font-size:11px}.site-footer a{color:var(--ink);font-weight:800}
+.section {
+  padding-top: 80px;
+  padding-bottom: 92px
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px
+}
+
+.section-heading h2 {
+  font: 700 clamp(36px, 4.5vw, 59px)/1.08 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: -2.3px;
+  color: var(--ink-deep);
+  margin: 0
+}
+
+.section-number {
+  color: var(--violet)
+}
+
+.section-aside {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap
+}
+
+.muted {
+  margin-bottom: 10px
+}
+
+.chapter-rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--violet);
+  margin: 20px 0 37px
+}
+
+.chapter-rule::before,
+.chapter-rule::after {
+  content: '';
+  height: 2px;
+  flex: 1;
+  background: var(--line)
+}
+
+.chapter-rule::after {
+  flex: 0 0 50px
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 48px
+}
+
+.about-story {
+  padding: 4px 0
+}
+
+.about-story .lead {
+  font: 700 clamp(24px, 2.7vw, 35px)/1.35 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: -1px
+}
+
+.about-story .lead span {
+  color: #8b76e5
+}
+
+.about-story>p:not(.lead) {
+  max-width: 580px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9
+}
+
+.inline-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--ink-deep);
+  font-size: 13px;
+  font-weight: 800;
+  border-bottom: 2px solid var(--violet);
+  padding-bottom: 4px
+}
+
+.inline-link:hover {
+  color: #8e7aec
+}
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px
+}
+
+.fact-card {
+  border: 2px solid var(--line);
+  border-radius: 17px;
+  padding: 20px 21px;
+  background: var(--surface);
+  box-shadow: 5px 5px 0 var(--violet-light);
+  min-height: 146px;
+  transition: transform .2s
+}
+
+.fact-card:hover {
+  transform: translateY(-4px)
+}
+
+.fact-card:first-child {
+  grid-column: span 2;
+  min-height: 116px
+}
+
+.fact-label,
+.fact-detail {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px
+}
+
+.fact-card strong {
+  display: block;
+  font: 700 22px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: -.65px;
+  margin: 12px 0 8px
+}
+
+.fact-card .fact-number {
+  font-size: 36px;
+  margin: 3px 0 4px
+}
+
+.period {
+  color: #9175ee
+}
+
+.section-projects {
+  background: color-mix(in srgb, var(--violet-light) 40%, var(--background));
+  border-top: 2px solid var(--line);
+  border-bottom: 2px solid var(--line)
+}
+
+.project-filters,
+.repo-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 25px
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid var(--line-strong);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--surface);
+  padding: 9px 17px;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 3px 3px 0 var(--violet-light);
+  transition: transform .16s, box-shadow .16s
+}
+
+.filter:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 6px 0 var(--violet-mid)
+}
+
+.filter.is-active {
+  background: var(--violet-light);
+  box-shadow: 4px 4px 0 var(--violet)
+}
+
+.project-list {
+  display: grid;
+  gap: 26px
+}
+
+.project-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--surface);
+  border: 2.5px solid var(--line-strong);
+  border-radius: 23px;
+  box-shadow: 9px 9px 0 var(--violet-light);
+  transition: box-shadow .22s, transform .22s;
+  overflow: visible;
+  min-height: 355px
+}
+
+.project-card:hover {
+  box-shadow: 12px 13px 0 var(--violet-mid);
+  transform: translate(-2px, -3px)
+}
+
+.project-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 19px 0 0 19px;
+  min-height: 355px
+}
+
+.visual-vietnam {
+  background: linear-gradient(145deg, #bbaefa, #e9e1ff 65%, #c1e8f8)
+}
+
+.browser-mock {
+  width: 83%;
+  height: 72%;
+  border: 3px solid #231a50;
+  border-radius: 16px;
+  background: #f9f9ff;
+  box-shadow: 10px 12px 0 #8e80d2;
+  overflow: hidden;
+  transform: rotate(-3deg)
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #251b56;
+  color: #ebddff;
+  padding: 9px 12px;
+  font-size: 10px;
+  font-weight: 700
+}
+
+.browser-dots {
+  display: flex;
+  gap: 4px
+}
+
+.browser-dots i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  background: #d9c8ff;
+  border-radius: 50%
+}
+
+.vn-scene {
+  padding: 25px 13px;
+  text-align: center;
+  position: relative;
+  background: radial-gradient(circle at 45% 60%, #ffffff 0%, #e3deff 65%);
+  height: calc(100% - 34px)
+}
+
+.vn-heading {
+  font: 900 24px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: -1.5px;
+  color: #271c55
+}
+
+.vn-heading span {
+  color: #8f77d6
+}
+
+.vn-scene p {
+  font: 700 9px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: 1.2px;
+  color: #6b5c91
+}
+
+.vn-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 22px auto 0;
+  max-width: 325px
+}
+
+.vn-options span {
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 2px solid #9e92d9;
+  border-radius: 9px;
+  padding: 9px 3px;
+  font-size: 19px
+}
+
+.vn-options small {
+  font: 700 7px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  color: #5a478b
+}
+
+.vn-spark {
+  position: absolute;
+  right: 15px;
+  top: 36px;
+  color: #a88dee;
+  font-size: 39px
+}
+
+.visual-moon {
+  background: radial-gradient(circle at 51% 38%, #9ba8e9, #423e89 45%, #221d55 85%)
+}
+
+.starfield {
+  position: absolute;
+  inset: 0;
+  color: #e5dfff
+}
+
+.star {
+  position: absolute;
+  font-size: 19px
+}
+
+.s1 {
+  top: 18%;
+  left: 20%
+}
+
+.s2 {
+  top: 15%;
+  right: 27%
+}
+
+.s3 {
+  top: 35%;
+  left: 13%
+}
+
+.s4 {
+  top: 67%;
+  right: 20%
+}
+
+.s5 {
+  top: 77%;
+  left: 18%
+}
+
+.s6 {
+  top: 24%;
+  right: 18%
+}
+
+.moon-art {
+  width: 166px;
+  height: 166px;
+  position: absolute;
+  top: 16%;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff, #bdc4ff 58%, #8687d7);
+  box-shadow: 0 0 42px #dcdcff, 0 0 95px #b5bbff80
+}
+
+.ascii-figures {
+  position: absolute;
+  top: 47%;
+  font: 700 17px/1.2 monospace;
+  color: #eadcff;
+  text-shadow: 0 0 17px #faf7ff;
+  text-align: center
+}
+
+.moon-ground {
+  position: absolute;
+  bottom: 20%;
+  white-space: nowrap;
+  font-size: 22px;
+  letter-spacing: 5px;
+  color: #bcdcff
+}
+
+.visual-signature {
+  position: absolute;
+  bottom: 16px;
+  left: 21px;
+  font: 700 9px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: 2px;
+  color: #e8e0ff
+}
+
+.project-info {
+  padding: 33px 37px;
+  display: flex;
+  flex-direction: column;
+  align-items: start
+}
+
+.project-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font: 800 10px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: 1.2px
+}
+
+.project-type {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 4px 10px
+}
+
+.project-info h3 {
+  font: 700 clamp(27px, 3vw, 37px) 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: -1.5px;
+  margin: 23px 0 15px
+}
+
+.project-info p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 0 15px
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 22px
+}
+
+.tag-row span,
+.skills-list span {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--ink)
+}
+
+.project-visit {
+  margin-top: auto;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  color: var(--ink-deep);
+  font-weight: 900;
+  font-size: 13px;
+  border-bottom: 2px solid var(--violet);
+  padding-bottom: 4px
+}
+
+.project-live-link:hover {
+  color: #8168dd
+}
+
+.source-link {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px
+}
+
+.source-link:hover {
+  text-decoration: underline
+}
+
+.frame-corner {
+  display: none
+}
+
+.journey-grid {
+  display: grid;
+  grid-template-columns: .78fr 1.22fr;
+  gap: 20px
+}
+
+.education-panel,
+.skills-panel {
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  padding: 28px 30px;
+  box-shadow: 7px 7px 0 var(--violet-light)
+}
+
+.panel-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font: 800 10px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: 1.1px;
+  margin-bottom: 27px
+}
+
+.timeline {
+  padding-left: 22px;
+  border-left: 2px solid var(--violet);
+  position: relative
+}
+
+.timeline-node {
+  position: absolute;
+  left: -7px;
+  top: 1px;
+  width: 13px;
+  height: 13px;
+  background: var(--violet);
+  border: 2px solid var(--line-strong);
+  border-radius: 50%
+}
+
+.timeline h3 {
+  font: 700 24px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  margin: 0 0 7px
+}
+
+.timeline p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 12px
+}
+
+.timeline-description {
+  line-height: 1.8
+}
+
+.skill-groups {
+  display: grid;
+  gap: 17px
+}
+
+.skill-group h4 {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  color: var(--muted);
+  margin: 0 0 11px
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px
+}
+
+.skills-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 20px 0 0;
+  line-height: 1.8
+}
+
+.repository-section {
+  background: color-mix(in srgb, var(--surface-2) 45%, var(--background));
+  border-top: 2px solid var(--line);
+  border-bottom: 2px solid var(--line)
+}
+
+.archive-intro {
+  color: var(--muted);
+  max-width: 760px;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 0 25px
+}
+
+.repo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px
+}
+
+.repo-card {
+  min-height: 254px;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 var(--violet-light);
+  transition: transform .2s, box-shadow .2s
+}
+
+.repo-card:hover {
+  transform: translate(-2px, -4px);
+  box-shadow: 8px 9px 0 var(--violet-mid)
+}
+
+.repo-card-top,
+.repo-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px
+}
+
+.repo-number,
+.repo-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: .7px
+}
+
+.repo-kicker {
+  text-align: right
+}
+
+.repo-card h3 {
+  font: 700 19px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  margin: 26px 0 10px;
+  letter-spacing: -.5px;
+  overflow-wrap: anywhere
+}
+
+.repo-card>p {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0 0 22px
+}
+
+.repo-card-bottom {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 10px
+}
+
+.repo-tech {
+  color: var(--muted)
+}
+
+.repo-card a {
+  font-size: 11px;
+  font-weight: 800;
+  border-bottom: 2px solid var(--violet)
+}
+
+.archive-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 24px
+}
+
+.archive-footer .inline-link {
+  margin-top: 0
+}
+
+.contact-section {
+  padding-top: 100px;
+  padding-bottom: 100px
+}
+
+.contact-card {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid var(--line-strong);
+  border-radius: 25px;
+  background: var(--surface);
+  box-shadow: 11px 11px 0 var(--violet-light);
+  padding: 54px 62px
+}
+
+.contact-shape {
+  position: absolute;
+  right: -30px;
+  top: -90px;
+  width: 340px;
+  height: 340px;
+  border: 2px dashed var(--violet-mid);
+  border-radius: 50%;
+  opacity: .45;
+  pointer-events: none
+}
+
+.contact-shape::after {
+  content: '✦';
+  position: absolute;
+  right: 90px;
+  top: 130px;
+  font-size: 88px;
+  color: var(--violet)
+}
+
+.contact-card h2 {
+  font: 700 clamp(38px, 5vw, 60px) 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: -2px;
+  max-width: 600px;
+  margin: 0 0 17px
+}
+
+.contact-card>p:not(.eyebrow):not(.copy-feedback) {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 600px;
+  line-height: 1.8
+}
+
+.contact-actions {
+  margin-top: 28px
+}
+
+.copy-feedback {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 20px
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 28px 0;
+  border-top: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 11px
+}
+
+.site-footer a {
+  color: var(--ink);
+  font-weight: 800
+}
+
 /* Actual Sakuga button components when the MIT-licensed library is available */
-sakuga-button.focus-chip,sakuga-button.filter{display:inline-block;vertical-align:middle;cursor:pointer}
-sakuga-button.focus-chip::part(button),sakuga-button.filter::part(button){font:800 12px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;padding:9px 12px;border-width:2.5px;border-radius:12px;box-shadow:4px 4px 0 var(--violet-light);white-space:nowrap}
-sakuga-button.is-active::part(button){background:var(--violet-light);box-shadow:4px 4px 0 var(--violet)}
+sakuga-button.focus-chip,
+sakuga-button.filter {
+  display: inline-block;
+  vertical-align: middle;
+  cursor: pointer
+}
+
+sakuga-button.focus-chip::part(button),
+sakuga-button.filter::part(button) {
+  font: 800 12px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  padding: 9px 12px;
+  border-width: 2.5px;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--violet-light);
+  white-space: nowrap
+}
+
+sakuga-button.is-active::part(button) {
+  background: var(--violet-light);
+  box-shadow: 4px 4px 0 var(--violet)
+}
+
 /* Page-load gate: critical colors are also inlined in the HTML. */
-.page-loader{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:24px;background:#fbfaff;color:#211951;transition:opacity .65s ease,visibility .65s ease}
-.page-loader.is-finished{opacity:0;visibility:hidden;pointer-events:none}.loader-window{position:relative;width:min(560px,100%);text-align:center;padding:55px 38px 45px;border:3px solid #211951;border-radius:24px;background:#fff;box-shadow:13px 13px 0 #cfc4ff}
-.loader-window::before{content:'INITIALIZING SYSTEM // 001';position:absolute;top:-16px;left:26px;background:#e6ddff;border:2px solid #211951;border-radius:7px;padding:5px 10px;font:800 10px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:1.5px}.loader-sigil{width:60px;height:60px;display:grid;place-items:center;margin:auto auto 19px;border:3px solid #211951;border-radius:18px;box-shadow:5px 5px 0 #a999f4;background:#ebe7ff;font-size:32px;animation:loader-wobble 2s ease-in-out infinite}.loader-title{font:700 clamp(27px,6vw,38px) 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:-1.5px;margin:0 0 6px}.loader-sub{font:700 12px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color:#8177aa;margin:0 0 18px}.loader-stage{font:800 10px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:1px;color:#62588b;margin:12px 0 0;text-transform:uppercase}
-.loader-visual{display:grid;place-items:center;min-height:220px;position:relative}.loader-visual sakuga-progress{--sk-progress-width:295px;max-width:100%}.loader-fallback{width:min(295px,100%);margin:auto}.loader-fallback-track{height:33px;border:3px solid #211951;border-radius:20px;background:#fff;overflow:hidden;box-shadow:4px 4px 0 #d5c9ff}.loader-fallback-fill{width:0%;height:100%;background:linear-gradient(90deg,#9b8af7,#c1b3ff);transition:width .35s cubic-bezier(.2,.8,.2,1);position:relative}.loader-fallback-fill::after{content:'';position:absolute;top:6px;left:25%;width:14px;height:12px;transform:skewX(-18deg);background:rgba(255,255,255,.75)}.loader-fallback-number{display:inline-block;margin-top:22px;padding:5px 15px;border:3px solid #211951;border-radius:9px;box-shadow:4px 4px 0 #d5c9ff;font-weight:900;font-size:20px}.sakuga-loaded .loader-fallback{display:none}.loader-visual sakuga-progress:not(:defined){display:none}.loader-visual sakuga-progress:defined{display:block}
-@keyframes loader-wobble{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(6deg) scale(1.055)}}
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #fbfaff;
+  color: #211951;
+  transition: opacity .65s ease, visibility .65s ease
+}
+
+.page-loader.is-finished {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none
+}
+
+.loader-window {
+  position: relative;
+  width: min(560px, 100%);
+  text-align: center;
+  padding: 55px 38px 45px;
+  border: 3px solid #211951;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 13px 13px 0 #cfc4ff
+}
+
+.loader-window::before {
+  content: 'INITIALIZING SYSTEM // 001';
+  position: absolute;
+  top: -16px;
+  left: 26px;
+  background: #e6ddff;
+  border: 2px solid #211951;
+  border-radius: 7px;
+  padding: 5px 10px;
+  font: 800 10px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: 1.5px
+}
+
+.loader-sigil {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  margin: auto auto 19px;
+  border: 3px solid #211951;
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 #a999f4;
+  background: #ebe7ff;
+  font-size: 32px;
+  animation: loader-wobble 2s ease-in-out infinite
+}
+
+.loader-title {
+  font: 700 clamp(27px, 6vw, 38px) 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: -1.5px;
+  margin: 0 0 6px
+}
+
+.loader-sub {
+  font: 700 12px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  color: #8177aa;
+  margin: 0 0 18px
+}
+
+.loader-stage {
+  font: 800 10px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: 1px;
+  color: #62588b;
+  margin: 12px 0 0;
+  text-transform: uppercase
+}
+
+.loader-visual {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  position: relative
+}
+
+.loader-visual sakuga-progress {
+  --sk-progress-width: 295px;
+  max-width: 100%
+}
+
+.loader-fallback {
+  width: min(295px, 100%);
+  margin: auto
+}
+
+.loader-fallback-track {
+  height: 33px;
+  border: 3px solid #211951;
+  border-radius: 20px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 4px 4px 0 #d5c9ff
+}
+
+.loader-fallback-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #9b8af7, #c1b3ff);
+  transition: width .35s cubic-bezier(.2, .8, .2, 1);
+  position: relative
+}
+
+.loader-fallback-fill::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 25%;
+  width: 14px;
+  height: 12px;
+  transform: skewX(-18deg);
+  background: rgba(255, 255, 255, .75)
+}
+
+.loader-fallback-number {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 5px 15px;
+  border: 3px solid #211951;
+  border-radius: 9px;
+  box-shadow: 4px 4px 0 #d5c9ff;
+  font-weight: 900;
+  font-size: 20px
+}
+
+.sakuga-loaded .loader-fallback {
+  display: none
+}
+
+.loader-visual sakuga-progress:not(:defined) {
+  display: none
+}
+
+.loader-visual sakuga-progress:defined {
+  display: block
+}
+
+@keyframes loader-wobble {
+
+  0%,
+  100% {
+    transform: rotate(-4deg)
+  }
+
+  50% {
+    transform: rotate(6deg) scale(1.055)
+  }
+}
+
 /* Reveal + interactive pulses */
-.js-motion .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .75s cubic-bezier(.2,.8,.2,1)}.js-motion .reveal.is-visible{opacity:1;transform:translateY(0)}
-.impact-anim{position:relative}.impact-anim:active{animation:ink-impact .3s ease both}@keyframes ink-impact{0%{transform:scale(1)}38%{transform:scale(.93,.77)}70%{transform:scale(1.07,1.15)}100%{transform:scale(1)}}
+.js-motion .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .7s ease, transform .75s cubic-bezier(.2, .8, .2, 1)
+}
+
+.js-motion .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0)
+}
+
+.impact-anim {
+  position: relative
+}
+
+.impact-anim:active {
+  animation: ink-impact .3s ease both
+}
+
+@keyframes ink-impact {
+  0% {
+    transform: scale(1)
+  }
+
+  38% {
+    transform: scale(.93, .77)
+  }
+
+  70% {
+    transform: scale(1.07, 1.15)
+  }
+
+  100% {
+    transform: scale(1)
+  }
+}
+
 /* CV dimensional interactive drawing */
-body.cv-page{min-height:100vh;background:#f3f1fb;color:#211b46;background-image:linear-gradient(rgba(112,98,169,.095) 1px,transparent 1px),linear-gradient(90deg,rgba(112,98,169,.095) 1px,transparent 1px);background-size:24px 24px;padding:34px 24px 60px}
-.cv-toolbar{width:min(880px,100%);margin:0 auto 21px;display:flex;align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap}.cv-toolbar-actions{display:flex;gap:13px;flex-wrap:wrap}.cv-toolbar .button{min-height:43px;padding:8px 15px;font-size:12px}.cv-toolbar .button[aria-pressed="true"]{background:#d9d0ff}.cv-tip{max-width:880px;margin:0 auto 18px;color:#797095;font-size:11px;font-weight:700;letter-spacing:.3px}
-.cv-paper{position:relative;width:min(880px,100%);min-height:1070px;margin:0 auto;border:3px solid #3f355c;border-radius:10px;background:#fff;box-shadow:20px 24px 0 #cec6e9;overflow:visible;padding:48px 54px 52px;}
-.cv-paper::before{content:'A / RESUME INTERFACE     •     PLAN VIEW';font:800 9px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:1.4px;color:#7d7097;position:absolute;top:13px;left:20px}
-.cv-paper::after{content:'S1 · 24  /  R1 · 10';font:700 9px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:1px;color:#a49ab8;position:absolute;right:15px;bottom:12px}
-.cv-heading{display:flex;justify-content:space-between;align-items:start;gap:16px;border-bottom:3px solid #241c49;padding:17px 0 24px;margin-bottom:16px}
-.cv-kicker{margin:0 0 9px;font:800 10px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color:#70628f;letter-spacing:1.4px}
-.cv-heading h1{font:800 37px/1.1 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:-1.5px;margin:0 0 7px;color:#211c48}.cv-subtitle{font-size:12px;font-weight:700;color:#6f6587;margin:0}.cv-contact{display:grid;gap:4px;text-align:right;font-size:11px;font-weight:700;color:#5d5278}.cv-contact a{border-bottom:1px solid #aca3cf}
-.cv-section{position:relative;padding:17px 0 16px;border-bottom:1.5px solid #d5cce8}.cv-section:last-of-type{border-bottom:0}.cv-section h2{font:800 11px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:1.5px;color:#4f3d88;margin:0 0 12px}.cv-section p{font-size:11.8px;line-height:1.63;color:#403a55;margin:0}.cv-row{display:flex;justify-content:space-between;gap:14px;align-items:start}.cv-row h3,.cv-practice-item h3{font:800 12.5px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;margin:0 0 5px;color:#272147}.cv-row span,.cv-row>a{font-size:11px;font-weight:800;color:#62518e}.cv-skill-lines{display:grid;gap:4px}.cv-skill-lines strong{color:#282042}.cv-project{margin:0 0 13px}.cv-project:last-child{margin-bottom:0}.cv-project-meta{font-size:10.5px!important;font-weight:700;color:#8375a3!important;margin:0 0 3px!important}.cv-bullets{margin:5px 0 0 18px;padding:0}.cv-bullets li{font-size:11.2px;line-height:1.5;padding-left:2px;color:#423a55}.cv-practice-item{margin-bottom:13px}.cv-practice-item:last-child{margin:0}.cv-practice-item a{color:#6351a3;text-decoration:underline}.cv-footnote{max-width:880px;margin:32px auto 0;color:#716888;font-size:11px;text-align:center}
+body.cv-page {
+  min-height: 100vh;
+  background: #f3f1fb;
+  color: #211b46;
+  background-image: linear-gradient(rgba(112, 98, 169, .095) 1px, transparent 1px), linear-gradient(90deg, rgba(112, 98, 169, .095) 1px, transparent 1px);
+  background-size: 24px 24px;
+  padding: 34px 24px 60px
+}
+
+.cv-toolbar {
+  width: min(880px, 100%);
+  margin: 0 auto 21px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 13px;
+  flex-wrap: wrap
+}
+
+.cv-toolbar-actions {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap
+}
+
+.cv-toolbar .button {
+  min-height: 43px;
+  padding: 8px 15px;
+  font-size: 12px
+}
+
+.cv-toolbar .button[aria-pressed="true"] {
+  background: #d9d0ff
+}
+
+.cv-tip {
+  max-width: 880px;
+  margin: 0 auto 18px;
+  color: #797095;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .3px
+}
+
+.cv-paper {
+  position: relative;
+  width: min(880px, 100%);
+  min-height: 1070px;
+  margin: 0 auto;
+  border: 3px solid #3f355c;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 20px 24px 0 #cec6e9;
+  overflow: visible;
+  padding: 48px 54px 52px;
+}
+
+.cv-paper::before {
+  content: 'A / RESUME INTERFACE     •     PLAN VIEW';
+  font: 800 9px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: 1.4px;
+  color: #7d7097;
+  position: absolute;
+  top: 13px;
+  left: 20px
+}
+
+.cv-paper::after {
+  content: 'S1 · 24  /  R1 · 10';
+  font: 700 9px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: 1px;
+  color: #a49ab8;
+  position: absolute;
+  right: 15px;
+  bottom: 12px
+}
+
+.cv-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+  border-bottom: 3px solid #241c49;
+  padding: 17px 0 24px;
+  margin-bottom: 16px
+}
+
+.cv-kicker {
+  margin: 0 0 9px;
+  font: 800 10px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  color: #70628f;
+  letter-spacing: 1.4px
+}
+
+.cv-heading h1 {
+  font: 800 37px/1.1 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: -1.5px;
+  margin: 0 0 7px;
+  color: #211c48
+}
+
+.cv-subtitle {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6f6587;
+  margin: 0
+}
+
+.cv-contact {
+  display: grid;
+  gap: 4px;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 700;
+  color: #5d5278
+}
+
+.cv-contact a {
+  border-bottom: 1px solid #aca3cf
+}
+
+.cv-section {
+  position: relative;
+  padding: 17px 0 16px;
+  border-bottom: 1.5px solid #d5cce8
+}
+
+.cv-section:last-of-type {
+  border-bottom: 0
+}
+
+.cv-section h2 {
+  font: 800 11px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: 1.5px;
+  color: #4f3d88;
+  margin: 0 0 12px
+}
+
+.cv-section p {
+  font-size: 11.8px;
+  line-height: 1.63;
+  color: #403a55;
+  margin: 0
+}
+
+.cv-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: start
+}
+
+.cv-row h3,
+.cv-practice-item h3 {
+  font: 800 12.5px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  margin: 0 0 5px;
+  color: #272147
+}
+
+.cv-row span,
+.cv-row>a {
+  font-size: 11px;
+  font-weight: 800;
+  color: #62518e
+}
+
+.cv-skill-lines {
+  display: grid;
+  gap: 4px
+}
+
+.cv-skill-lines strong {
+  color: #282042
+}
+
+.cv-project {
+  margin: 0 0 13px
+}
+
+.cv-project:last-child {
+  margin-bottom: 0
+}
+
+.cv-project-meta {
+  font-size: 10.5px !important;
+  font-weight: 700;
+  color: #8375a3 !important;
+  margin: 0 0 3px !important
+}
+
+.cv-bullets {
+  margin: 5px 0 0 18px;
+  padding: 0
+}
+
+.cv-bullets li {
+  font-size: 11.2px;
+  line-height: 1.5;
+  padding-left: 2px;
+  color: #423a55
+}
+
+.cv-practice-item {
+  margin-bottom: 13px
+}
+
+.cv-practice-item:last-child {
+  margin: 0
+}
+
+.cv-practice-item a {
+  color: #6351a3;
+  text-decoration: underline
+}
+
+.cv-footnote {
+  max-width: 880px;
+  margin: 32px auto 0;
+  color: #716888;
+  font-size: 11px;
+  text-align: center
+}
+
 /* Dotted dimension graphics remain decorative and do not duplicate CV text. */
-.cv-measure{position:absolute;pointer-events:none;font:800 9px 'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color:#8f81b2;letter-spacing:1px}.cv-measure.top{top:-24px;left:0;right:0;border-top:1px dashed #a99dcb;text-align:center}.cv-measure.side{left:-28px;top:26%;bottom:20%;writing-mode:vertical-rl;border-left:1px dashed #a99dcb;padding-left:3px}
-.cv-measure.corner{right:-32px;top:40%;width:17px;height:17px;border:1px solid #9890b8;border-radius:50%}
+.cv-measure {
+  position: absolute;
+  pointer-events: none;
+  font: 800 9px 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  color: #8f81b2;
+  letter-spacing: 1px
+}
+
+.cv-measure.top {
+  top: -24px;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #a99dcb;
+  text-align: center
+}
+
+.cv-measure.side {
+  left: -28px;
+  top: 26%;
+  bottom: 20%;
+  writing-mode: vertical-rl;
+  border-left: 1px dashed #a99dcb;
+  padding-left: 3px
+}
+
+.cv-measure.corner {
+  right: -32px;
+  top: 40%;
+  width: 17px;
+  height: 17px;
+  border: 1px solid #9890b8;
+  border-radius: 50%
+}
+
 /* Cross-page motion preferences, responsive, print */
-@media(max-width:1050px){.brand-suffix{display:none}.main-nav a{padding:9px 8px}.hero{gap:28px}.hero h1{font-size:clamp(58px,7.5vw,84px)}.repo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:780px){.shell{width:min(100% - 32px,640px)}.nav-wrap{min-height:68px;flex-wrap:wrap;padding:13px 0;gap:10px 14px}.main-nav{order:3;width:100%;margin:0;overflow:auto;scrollbar-width:none}.main-nav a{flex-shrink:0;white-space:nowrap}.nav-tools{margin-left:auto}.hero{display:flex;flex-direction:column;align-items:stretch;gap:35px;min-height:auto;padding-top:67px;padding-bottom:85px}.hero h1{font-size:clamp(55px,11vw,83px);letter-spacing:-4px}.hero-interactive{margin:10px 12px 0 0;min-height:420px}.section{padding:62px 0 74px}.section-heading{align-items:start}.section-aside{white-space:normal;text-align:right;font-size:10px}.about-grid,.journey-grid{grid-template-columns:1fr;gap:26px}.project-card{grid-template-columns:1fr}.project-visual{min-height:310px;border-radius:19px 19px 0 0}.project-info{min-height:290px;padding:27px}.repo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-card{padding:33px 27px}.contact-shape{opacity:.24}}
-@media(max-width:560px){.shell{width:calc(100% - 32px)}.brand{font-size:14px}.brand-mark{width:35px;height:35px;font-size:17px}.nav-tools{gap:8px}.resume-link{padding:7px 10px}.utility-btn{width:35px;height:35px}.hero h1{font-size:clamp(48px,13vw,68px);letter-spacing:-3px}.hero-role{font-size:17px}.hero-description{font-size:13px}.hero-actions{gap:12px}.button{padding:10px 13px;font-size:12px}.hero-micro{margin-top:26px}.hero-interactive{transform:none;box-shadow:7px 7px 0 var(--violet-mid)}.terminal-content{padding:25px 16px 173px}.terminal-orbit{right:4px;transform:scale(.88);transform-origin:bottom right}.terminal-bottom{font-size:8px}.section-heading h2{font-size:35px}.facts-grid{grid-template-columns:1fr}.fact-card:first-child{grid-column:auto}.repo-grid{grid-template-columns:1fr}.archive-footer{flex-direction:column;align-items:start}.loader-window{padding:45px 18px 32px;box-shadow:7px 7px 0 #cfc4ff}.loader-window::before{left:15px}.cv-page{padding:18px 12px 30px!important}.cv-toolbar{flex-direction:column;align-items:stretch}.cv-toolbar-actions{justify-content:flex-start}.cv-paper{padding:38px 20px 34px;min-height:auto;box-shadow:9px 9px 0 #cec6e9}.cv-heading{flex-direction:column;gap:9px}.cv-heading h1{font-size:30px}.cv-contact{text-align:left}.cv-section p,.cv-bullets li{font-size:10.8px}.cv-measure.side,.cv-measure.corner{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js-motion .reveal{opacity:1;transform:none}}
-@page{size:A4;margin:11mm}
-@media print{html,body,body.cv-page{background:#fff!important;color:#181818!important;padding:0!important;margin:0!important;perspective:none!important}.cv-toolbar,.cv-tip,.cv-measure,.cv-footnote,.page-loader{display:none!important}.cv-paper{border:0!important;box-shadow:none!important;width:100%!important;max-width:none!important;min-height:0!important;padding:0!important;margin:0!important;transform:none!important;overflow:visible!important;border-radius:0!important}.cv-paper::before,.cv-paper::after{display:none!important}.cv-paper .dim-line .dim-line .cv-section,.cv-paper .cv-section{transform:none!important;box-shadow:none!important;border:0!important;background:transparent!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;outline:0!important}.cv-heading{padding:0 0 14px!important;margin-bottom:7px!important}.cv-heading h1{font-size:30px}.cv-section{padding:9px 0 10px!important;border-bottom:1px solid #ccc!important;break-inside:avoid}.cv-section h2{margin-bottom:7px}.cv-section p{font-size:10.5px}.cv-bullets li{font-size:10px}.cv-project{margin-bottom:8px}.cv-practice-item{margin-bottom:8px}.cv-heading,.cv-section,.cv-project,.cv-practice-item{break-inside:avoid!important}}
+@media(max-width:1050px) {
+  .brand-suffix {
+    display: none
+  }
+
+  .main-nav a {
+    padding: 9px 8px
+  }
+
+  .hero {
+    gap: 28px
+  }
+
+  .hero h1 {
+    font-size: clamp(58px, 7.5vw, 84px)
+  }
+
+  .repo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+}
+
+@media(max-width:780px) {
+  .shell {
+    width: min(100% - 32px, 640px)
+  }
+
+  .nav-wrap {
+    min-height: 68px;
+    flex-wrap: wrap;
+    padding: 13px 0;
+    gap: 10px 14px
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    overflow: auto;
+    scrollbar-width: none
+  }
+
+  .main-nav a {
+    flex-shrink: 0;
+    white-space: nowrap
+  }
+
+  .nav-tools {
+    margin-left: auto
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 35px;
+    min-height: auto;
+    padding-top: 67px;
+    padding-bottom: 85px
+  }
+
+  .hero h1 {
+    font-size: clamp(55px, 11vw, 83px);
+    letter-spacing: -4px
+  }
+
+  .hero-interactive {
+    margin: 10px 12px 0 0;
+    min-height: 420px
+  }
+
+  .section {
+    padding: 62px 0 74px
+  }
+
+  .section-heading {
+    align-items: start
+  }
+
+  .section-aside {
+    white-space: normal;
+    text-align: right;
+    font-size: 10px
+  }
+
+  .about-grid,
+  .journey-grid {
+    grid-template-columns: 1fr;
+    gap: 26px
+  }
+
+  .project-card {
+    grid-template-columns: 1fr
+  }
+
+  .project-visual {
+    min-height: 310px;
+    border-radius: 19px 19px 0 0
+  }
+
+  .project-info {
+    min-height: 290px;
+    padding: 27px
+  }
+
+  .repo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+
+  .contact-card {
+    padding: 33px 27px
+  }
+
+  .contact-shape {
+    opacity: .24
+  }
+}
+
+@media(max-width:560px) {
+  .shell {
+    width: calc(100% - 32px)
+  }
+
+  .brand {
+    font-size: 14px
+  }
+
+  .brand-mark {
+    width: 35px;
+    height: 35px;
+    font-size: 17px
+  }
+
+  .nav-tools {
+    gap: 8px
+  }
+
+  .resume-link {
+    padding: 7px 10px
+  }
+
+  .utility-btn {
+    width: 35px;
+    height: 35px
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 13vw, 68px);
+    letter-spacing: -3px
+  }
+
+  .hero-role {
+    font-size: 17px
+  }
+
+  .hero-description {
+    font-size: 13px
+  }
+
+  .hero-actions {
+    gap: 12px
+  }
+
+  .button {
+    padding: 10px 13px;
+    font-size: 12px
+  }
+
+  .hero-micro {
+    margin-top: 26px
+  }
+
+  .hero-interactive {
+    transform: none;
+    box-shadow: 7px 7px 0 var(--violet-mid)
+  }
+
+  .terminal-content {
+    padding: 25px 16px 173px
+  }
+
+  .terminal-orbit {
+    right: 4px;
+    transform: scale(.88);
+    transform-origin: bottom right
+  }
+
+  .terminal-bottom {
+    font-size: 8px
+  }
+
+  .section-heading h2 {
+    font-size: 35px
+  }
+
+  .facts-grid {
+    grid-template-columns: 1fr
+  }
+
+  .fact-card:first-child {
+    grid-column: auto
+  }
+
+  .repo-grid {
+    grid-template-columns: 1fr
+  }
+
+  .archive-footer {
+    flex-direction: column;
+    align-items: start
+  }
+
+  .loader-window {
+    padding: 45px 18px 32px;
+    box-shadow: 7px 7px 0 #cfc4ff
+  }
+
+  .loader-window::before {
+    left: 15px
+  }
+
+  .cv-page {
+    padding: 18px 12px 30px !important
+  }
+
+  .cv-toolbar {
+    flex-direction: column;
+    align-items: stretch
+  }
+
+  .cv-toolbar-actions {
+    justify-content: flex-start
+  }
+
+  .cv-paper {
+    padding: 38px 20px 34px;
+    min-height: auto;
+    box-shadow: 9px 9px 0 #cec6e9
+  }
+
+  .cv-heading {
+    flex-direction: column;
+    gap: 9px
+  }
+
+  .cv-heading h1 {
+    font-size: 30px
+  }
+
+  .cv-contact {
+    text-align: left
+  }
+
+  .cv-section p,
+  .cv-bullets li {
+    font-size: 10.8px
+  }
+
+  .cv-measure.side,
+  .cv-measure.corner {
+    display: none
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important
+  }
+
+  .js-motion .reveal {
+    opacity: 1;
+    transform: none
+  }
+}
+
+@page {
+  size: A4;
+  margin: 11mm
+}
+
+@media print {
+
+  html,
+  body,
+  body.cv-page {
+    background: #fff !important;
+    color: #181818 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    perspective: none !important
+  }
+
+  .cv-toolbar,
+  .cv-tip,
+  .cv-measure,
+  .cv-footnote,
+  .page-loader {
+    display: none !important
+  }
+
+  .cv-paper {
+    border: 0 !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+    overflow: visible !important;
+    border-radius: 0 !important
+  }
+
+  .cv-paper::before,
+  .cv-paper::after {
+    display: none !important
+  }
+
+  .cv-paper .dim-line .dim-line .cv-section,
+  .cv-paper .cv-section {
+    transform: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    background: transparent !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    outline: 0 !important
+  }
+
+  .cv-heading {
+    padding: 0 0 14px !important;
+    margin-bottom: 7px !important
+  }
+
+  .cv-heading h1 {
+    font-size: 30px
+  }
+
+  .cv-section {
+    padding: 9px 0 10px !important;
+    border-bottom: 1px solid #ccc !important;
+    break-inside: avoid
+  }
+
+  .cv-section h2 {
+    margin-bottom: 7px
+  }
+
+  .cv-section p {
+    font-size: 10.5px
+  }
+
+  .cv-bullets li {
+    font-size: 10px
+  }
+
+  .cv-project {
+    margin-bottom: 8px
+  }
+
+  .cv-practice-item {
+    margin-bottom: 8px
+  }
+
+  .cv-heading,
+  .cv-section,
+  .cv-project,
+  .cv-practice-item {
+    break-inside: avoid !important
+  }
+}
 
 
 /* -------------------------------------------------------------------------
    v2 / Sakuga typography and the actual 43-frame animated appearance toggle
    ------------------------------------------------------------------------- */
-:root{font-family:'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
-  --sk-soft:#b8b3ff;--sk-track:#c9cbe0;--sk-on-pri:#fff;--sk-dim:#8580b0;
+:root {
+  font-family: 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --sk-soft: #b8b3ff;
+  --sk-track: #c9cbe0;
+  --sk-on-pri: #fff;
+  --sk-dim: #8580b0;
 }
-body,button,input,textarea,select,a,sakuga-button,sakuga-toggle{font-family:'Avenir Next','Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
-button,.button,.resume-link,.filter,.focus-chip{font-weight:850}
-.hero h1{font-weight:900;letter-spacing:-.055em}
-.hero-role{font-weight:850}
-.section-heading h2{font-weight:900;letter-spacing:-.04em}
-.cv-heading h1{font-weight:900;letter-spacing:-.035em}
+
+body,
+button,
+input,
+textarea,
+select,
+a,
+sakuga-button,
+sakuga-toggle {
+  font-family: 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif
+}
+
+button,
+.button,
+.resume-link,
+.filter,
+.focus-chip {
+  font-weight: 850
+}
+
+.hero h1 {
+  font-weight: 900;
+  letter-spacing: -.055em
+}
+
+.hero-role {
+  font-weight: 850
+}
+
+.section-heading h2 {
+  font-weight: 900;
+  letter-spacing: -.04em
+}
+
+.cv-heading h1 {
+  font-weight: 900;
+  letter-spacing: -.035em
+}
 
 
 
 /* v3 — navigation tabs, compact header theme switch and interaction feedback */
-.site-header {overflow:visible}
-.nav-wrap {gap:14px}
-.main-nav {margin-left:auto;min-width:0;display:flex;align-items:center}
-.main-nav #site-tabs {flex:0 0 auto;margin:5px 0 0;--sk-bw:2.5px;--sk-sh:4px 5px 0 var(--violet-mid);--sk-ink:var(--line-strong);--sk-card:var(--surface);color:var(--ink-deep)}
-.main-nav #site-tabs:not(:defined) {display:none}
-.main-nav #site-tabs:defined + .nav-fallback {display:none!important}
-.main-nav #site-tabs::part(tabs){border-radius:13px}
-.main-nav #site-tabs::part(tab){font-family:'Avenir Next','Nunito',system-ui,sans-serif;font-size:12px;font-weight:800;padding:9px 10px;color:var(--ink-deep)}
-.nav-fallback {position:relative;display:flex;align-items:center;gap:3px;border:2px solid var(--line-strong);border-radius:12px;padding:3px;background:var(--surface);box-shadow:4px 5px 0 var(--violet-mid);isolation:isolate}
-.nav-fallback-indicator {position:absolute;top:3px;bottom:3px;left:3px;width:48px;background:var(--violet-light);border:1px solid var(--line-strong);border-radius:8px;z-index:0;transition:left .48s cubic-bezier(.22,1.5,.4,1),width .48s cubic-bezier(.22,1.5,.4,1)}
-.nav-fallback a {position:relative;z-index:1;white-space:nowrap;padding:8px 9px;border-radius:8px;transition:color .15s,transform .24s cubic-bezier(.16,1.4,.3,1)}
-.nav-fallback a:hover,.nav-fallback a.is-current {background:transparent!important;transform:translateY(-2px)}
-.nav-fallback a:active{transform:translateY(2px) scale(.92)}
-.nav-tools{flex:0 0 auto;gap:10px}
-.theme-control {position:relative;isolation:isolate;display:grid;place-items:center;flex:0 0 74px;width:74px;height:44px;overflow:visible}
-.theme-control sakuga-toggle{display:block;position:absolute;left:50%;top:50%;width:108px;height:54px;margin:0!important;transform:translate(-50%,-50%) scale(.58);transform-origin:center center;overflow:visible}
-.theme-control sakuga-toggle:not(:defined),.theme-control sakuga-toggle[hidden]{display:none!important}
-.theme-control #theme-fallback{position:relative;width:66px;height:34px;border:2.5px solid var(--line-strong);border-radius:999px;background:#c9cbe0;box-shadow:3px 4px 0 var(--violet-mid);padding:0;transition:background .25s;cursor:pointer}
-.theme-control #theme-fallback[hidden]{display:none!important}
-.theme-control #theme-fallback span{position:absolute;left:3px;top:3px;width:23px;height:23px;background:#fff;border:2px solid var(--line-strong);border-radius:50%;box-shadow:0 1px 0 #c1b7ff;transition:transform .4s cubic-bezier(.2,1.7,.45,1)}
-.theme-control #theme-fallback[aria-checked=true]{background:#988ef4}
-.theme-control #theme-fallback[aria-checked=true] span{transform:translateX(31px)}
-.theme-control:focus-within{z-index:70}
-.theme-control :focus-visible{outline:3px solid var(--pink);outline-offset:6px}
-@media(max-width:1100px){.nav-wrap{gap:8px}.main-nav #site-tabs::part(tab){padding:9px 7px;font-size:11px}.brand{font-size:14px}.nav-tools{gap:6px}}
-@media(max-width:780px){.nav-wrap{justify-content:space-between}.main-nav{order:3;margin:0;width:100%;overflow-x:auto;overflow-y:hidden;padding:8px 0 12px;scrollbar-width:thin}.main-nav #site-tabs::part(tab){padding:9px 13px;font-size:12px}.nav-fallback{flex:0 0 auto}.theme-control{flex-basis:68px;width:68px}}
-@media(max-width:390px){.nav-tools .resume-link{padding:6px 8px;font-size:11px}.theme-control{flex-basis:57px;width:57px}.theme-control sakuga-toggle{transform:translate(-50%,-50%) scale(.49)}.theme-control #theme-fallback{transform:scale(.85)}}
+.site-header {
+  overflow: visible
+}
+
+.nav-wrap {
+  gap: 14px
+}
+
+.main-nav {
+  margin-left: auto;
+  min-width: 0;
+  display: flex;
+  align-items: center
+}
+
+.main-nav #site-tabs {
+  flex: 0 0 auto;
+  margin: 5px 0 0;
+  --sk-bw: 2.5px;
+  --sk-sh: 4px 5px 0 var(--violet-mid);
+  --sk-ink: var(--line-strong);
+  --sk-card: var(--surface);
+  color: var(--ink-deep)
+}
+
+.main-nav #site-tabs:not(:defined) {
+  display: none
+}
+
+.main-nav #site-tabs:defined+.nav-fallback {
+  display: none !important
+}
+
+.main-nav #site-tabs::part(tabs) {
+  border-radius: 13px
+}
+
+.main-nav #site-tabs::part(tab) {
+  font-family: 'Avenir Next', 'Nunito', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 9px 10px;
+  color: var(--ink-deep)
+}
+
+.nav-fallback {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border: 2px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 3px;
+  background: var(--surface);
+  box-shadow: 4px 5px 0 var(--violet-mid);
+  isolation: isolate
+}
+
+.nav-fallback-indicator {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: 48px;
+  background: var(--violet-light);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  z-index: 0;
+  transition: left .48s cubic-bezier(.22, 1.5, .4, 1), width .48s cubic-bezier(.22, 1.5, .4, 1)
+}
+
+.nav-fallback a {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+  padding: 8px 9px;
+  border-radius: 8px;
+  transition: color .15s, transform .24s cubic-bezier(.16, 1.4, .3, 1)
+}
+
+.nav-fallback a:hover,
+.nav-fallback a.is-current {
+  background: transparent !important;
+  transform: translateY(-2px)
+}
+
+.nav-fallback a:active {
+  transform: translateY(2px) scale(.92)
+}
+
+.nav-tools {
+  flex: 0 0 auto;
+  gap: 10px
+}
+
+.theme-control {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  flex: 0 0 74px;
+  width: 74px;
+  height: 44px;
+  overflow: visible
+}
+
+.theme-control sakuga-toggle {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 108px;
+  height: 54px;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) scale(.58);
+  transform-origin: center center;
+  overflow: visible
+}
+
+.theme-control sakuga-toggle:not(:defined),
+.theme-control sakuga-toggle[hidden] {
+  display: none !important
+}
+
+.theme-control #theme-fallback {
+  position: relative;
+  width: 66px;
+  height: 34px;
+  border: 2.5px solid var(--line-strong);
+  border-radius: 999px;
+  background: #c9cbe0;
+  box-shadow: 3px 4px 0 var(--violet-mid);
+  padding: 0;
+  transition: background .25s;
+  cursor: pointer
+}
+
+.theme-control #theme-fallback[hidden] {
+  display: none !important
+}
+
+.theme-control #theme-fallback span {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 23px;
+  height: 23px;
+  background: #fff;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  box-shadow: 0 1px 0 #c1b7ff;
+  transition: transform .4s cubic-bezier(.2, 1.7, .45, 1)
+}
+
+.theme-control #theme-fallback[aria-checked=true] {
+  background: #988ef4
+}
+
+.theme-control #theme-fallback[aria-checked=true] span {
+  transform: translateX(31px)
+}
+
+.theme-control:focus-within {
+  z-index: 70
+}
+
+.theme-control :focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 6px
+}
+
+@media(max-width:1100px) {
+  .nav-wrap {
+    gap: 8px
+  }
+
+  .main-nav #site-tabs::part(tab) {
+    padding: 9px 7px;
+    font-size: 11px
+  }
+
+  .brand {
+    font-size: 14px
+  }
+
+  .nav-tools {
+    gap: 6px
+  }
+}
+
+@media(max-width:780px) {
+  .nav-wrap {
+    justify-content: space-between
+  }
+
+  .main-nav {
+    order: 3;
+    margin: 0;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 8px 0 12px;
+    scrollbar-width: thin
+  }
+
+  .main-nav #site-tabs::part(tab) {
+    padding: 9px 13px;
+    font-size: 12px
+  }
+
+  .nav-fallback {
+    flex: 0 0 auto
+  }
+
+  .theme-control {
+    flex-basis: 68px;
+    width: 68px
+  }
+}
+
+@media(max-width:390px) {
+  .nav-tools .resume-link {
+    padding: 6px 8px;
+    font-size: 11px
+  }
+
+  .theme-control {
+    flex-basis: 57px;
+    width: 57px
+  }
+
+  .theme-control sakuga-toggle {
+    transform: translate(-50%, -50%) scale(.49)
+  }
+
+  .theme-control #theme-fallback {
+    transform: scale(.85)
+  }
+}
+
 /* An anime-inspired fallback on ordinary anchors and buttons when a remote component cannot load. */
-.fx-punch{animation:fx-punch .48s cubic-bezier(.12,1.6,.3,1) both!important}
-@keyframes fx-punch{0%{transform:scale(1)}20%{transform:scale(1.10,.69) translateY(3px)}44%{transform:scale(.97,1.18) rotate(-2deg)}70%{transform:scale(1.035,.98)}100%{transform:scale(1) rotate(0deg)}}
-.fx-particle-stage{position:fixed;inset:0;z-index:2000;pointer-events:none;overflow:hidden}
-.fx-ink{position:absolute;left:var(--fx-x);top:var(--fx-y);width:var(--fx-w);height:var(--fx-h);transform:translate(-50%,-50%);border:2px solid var(--fx-color,#6d5beb);border-radius:var(--fx-radius,2px);background:var(--fx-bg,#fff);box-shadow:2px 2px 0 #bbb0ff;opacity:0;animation:fx-fly .52s cubic-bezier(.19,.68,.31,1) forwards;animation-delay:var(--fx-delay,0ms)}
-@keyframes fx-fly{0%{opacity:1;transform:translate(-50%,-50%) scale(.1) rotate(0deg)}55%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--fx-dx)),calc(-50% + var(--fx-dy))) scale(.35) rotate(var(--fx-rotation))}}
-.fx-ring{position:absolute;left:var(--fx-x);top:var(--fx-y);width:22px;height:22px;border:3px solid #8d7cfa;border-radius:50%;background:none;transform:translate(-50%,-50%) scale(.25);animation:fx-ring .5s ease-out forwards}
-@keyframes fx-ring{0%{opacity:1;transform:translate(-50%,-50%) scale(.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(4)}}
-@media(prefers-reduced-motion:reduce){.fx-punch,.fx-ink,.fx-ring{animation:none!important}.fx-particle-stage{display:none!important}}
+.fx-punch {
+  animation: fx-punch .48s cubic-bezier(.12, 1.6, .3, 1) both !important
+}
+
+@keyframes fx-punch {
+  0% {
+    transform: scale(1)
+  }
+
+  20% {
+    transform: scale(1.10, .69) translateY(3px)
+  }
+
+  44% {
+    transform: scale(.97, 1.18) rotate(-2deg)
+  }
+
+  70% {
+    transform: scale(1.035, .98)
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg)
+  }
+}
+
+.fx-particle-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+  overflow: hidden
+}
+
+.fx-ink {
+  position: absolute;
+  left: var(--fx-x);
+  top: var(--fx-y);
+  width: var(--fx-w);
+  height: var(--fx-h);
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--fx-color, #6d5beb);
+  border-radius: var(--fx-radius, 2px);
+  background: var(--fx-bg, #fff);
+  box-shadow: 2px 2px 0 #bbb0ff;
+  opacity: 0;
+  animation: fx-fly .52s cubic-bezier(.19, .68, .31, 1) forwards;
+  animation-delay: var(--fx-delay, 0ms)
+}
+
+@keyframes fx-fly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(.1) rotate(0deg)
+  }
+
+  55% {
+    opacity: 1
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--fx-dx)), calc(-50% + var(--fx-dy))) scale(.35) rotate(var(--fx-rotation))
+  }
+}
+
+.fx-ring {
+  position: absolute;
+  left: var(--fx-x);
+  top: var(--fx-y);
+  width: 22px;
+  height: 22px;
+  border: 3px solid #8d7cfa;
+  border-radius: 50%;
+  background: none;
+  transform: translate(-50%, -50%) scale(.25);
+  animation: fx-ring .5s ease-out forwards
+}
+
+@keyframes fx-ring {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(.2)
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(4)
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  .fx-punch,
+  .fx-ink,
+  .fx-ring {
+    animation: none !important
+  }
+
+  .fx-particle-stage {
+    display: none !important
+  }
+}
 
 /* Both the shadow button and its host retain the design token styling. */
-sakuga-button#copy-portfolio::part(button){font:850 12px/1.2 'Avenir Next','Nunito',system-ui,sans-serif;padding:12px 20px;border-radius:13px;border:2.5px solid var(--line-strong);box-shadow:5px 5px 0 var(--violet-mid);color:var(--ink-deep);background:var(--surface)}
-sakuga-button#copy-portfolio{display:inline-block}
-sakuga-button.focus-chip, sakuga-button.filter {font-family:'Avenir Next','Nunito',system-ui,sans-serif}
+sakuga-button#copy-portfolio::part(button) {
+  font: 850 12px/1.2 'Avenir Next', 'Nunito', system-ui, sans-serif;
+  padding: 12px 20px;
+  border-radius: 13px;
+  border: 2.5px solid var(--line-strong);
+  box-shadow: 5px 5px 0 var(--violet-mid);
+  color: var(--ink-deep);
+  background: var(--surface)
+}
+
+sakuga-button#copy-portfolio {
+  display: inline-block
+}
+
+sakuga-button.focus-chip,
+sakuga-button.filter {
+  font-family: 'Avenir Next', 'Nunito', system-ui, sans-serif
+}
 
 /* Resume is permanently presented in flat, print-ready mode. */
-.cv-page .cv-paper,.cv-page .cv-section{transform:none!important;transform-style:flat!important}
-.cv-page .cv-paper .dim-line:hover{transform:none!important;box-shadow:none!important}
+.cv-page .cv-paper,
+.cv-page .cv-section {
+  transform: none !important;
+  transform-style: flat !important
+}
+
+.cv-page .cv-paper .dim-line:hover {
+  transform: none !important;
+  box-shadow: none !important
+}

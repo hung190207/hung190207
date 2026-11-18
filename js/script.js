@@ -146,7 +146,7 @@
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
     progress.style.width = `${scrollable > 0 ? Math.min(100, window.scrollY / scrollable * 100) : 0}%`;
   }
-  window.addEventListener('scroll', updateProgress, {passive:true});
+  window.addEventListener('scroll', updateProgress, { passive: true });
   window.addEventListener('resize', updateProgress);
   updateProgress();
 
@@ -158,7 +158,7 @@
         entry.target.classList.add('is-visible');
         observer.unobserve(entry.target);
       }
-    }), {threshold:0.08, rootMargin:'0px 0px -30px 0px'});
+    }), { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
     reveal.forEach(item => observer.observe(item));
   } else reveal.forEach(item => item.classList.add('is-visible'));
 
@@ -177,7 +177,7 @@
     indicator.style.width = `${active.offsetWidth}px`;
   }
 
-  function activateNav(id, {quiet = true} = {}) {
+  function activateNav(id, { quiet = true } = {}) {
     navLinks.forEach(link => link.classList.toggle('is-current', link.hash === `#${id}`));
     alignFallbackIndicator();
     if (tabBar && customElements.get('sakuga-tabs')) {
@@ -191,8 +191,8 @@
     const section = id && document.getElementById(id);
     if (!section) return;
     manualTabUntil = Date.now() + 1050;
-    activateNav(id, {quiet:false});
-    section.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+    activateNav(id, { quiet: false });
+    section.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     history.replaceState(null, '', `#${id}`);
   });
 
@@ -208,9 +208,9 @@
   if ('IntersectionObserver' in window) {
     const navObserver = new IntersectionObserver(entries => {
       if (Date.now() < manualTabUntil) return;
-      const visible = entries.filter(e=>e.isIntersecting);
+      const visible = entries.filter(e => e.isIntersecting);
       if (visible.length) activateNav(visible.at(-1).target.id);
-    }, {rootMargin:'-18% 0px -62% 0px'});
+    }, { rootMargin: '-18% 0px -62% 0px' });
     document.querySelectorAll('main section[id]').forEach(section => navObserver.observe(section));
   }
   const spotlight = document.getElementById('spotlight');
@@ -218,6 +218,6 @@
     document.addEventListener('pointermove', event => {
       spotlight.style.left = `${event.clientX}px`;
       spotlight.style.top = `${event.clientY}px`;
-    }, {passive:true});
+    }, { passive: true });
   } else if (spotlight) spotlight.hidden = true;
 })();

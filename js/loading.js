@@ -14,26 +14,26 @@
   const tasks = [
     ['Document', () => new Promise(resolve => {
       if (document.readyState !== 'loading') resolve();
-      else document.addEventListener('DOMContentLoaded', resolve, {once:true});
+      else document.addEventListener('DOMContentLoaded', resolve, { once: true });
     })],
     ['Stylesheets', () => Promise.all(Array.from(document.querySelectorAll('link[rel="stylesheet"]')).map(link => {
       if (link.sheet) return Promise.resolve();
       return new Promise(resolve => {
-        link.addEventListener('load', resolve, {once:true});
-        link.addEventListener('error', resolve, {once:true});
+        link.addEventListener('load', resolve, { once: true });
+        link.addEventListener('error', resolve, { once: true });
       });
     }))],
     ['Fonts', () => document.fonts?.ready || Promise.resolve()],
-    ...images.map((img, index) => [`Image ${index+1}/${images.length}`, () => {
-      if (img.complete) return img.decode?.().catch(()=>{}) || Promise.resolve();
+    ...images.map((img, index) => [`Image ${index + 1}/${images.length}`, () => {
+      if (img.complete) return img.decode?.().catch(() => { }) || Promise.resolve();
       return new Promise(resolve => {
-        img.addEventListener('load', resolve, {once:true});
-        img.addEventListener('error', resolve, {once:true});
-      }).then(() => img.decode?.().catch(()=>{}));
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', resolve, { once: true });
+      }).then(() => img.decode?.().catch(() => { }));
     }]),
     ['Browser resources', () => new Promise(resolve => {
       if (document.readyState === 'complete') resolve();
-      else window.addEventListener('load', resolve, {once:true});
+      else window.addEventListener('load', resolve, { once: true });
     })]
   ];
 
@@ -48,7 +48,7 @@
   update(0);
   Promise.all(tasks.map(async ([name, run]) => {
     try { await run(); }
-    catch (error) { console.warn('Optional resource did not load:',name,error); }
+    catch (error) { console.warn('Optional resource did not load:', name, error); }
     finally {
       finished += 1;
       if (stage) stage.textContent = finished < tasks.length ? `Prepared ${finished} of ${tasks.length} resources` : 'Ready to explore';
@@ -58,7 +58,7 @@
     const animationFinished = new Promise(resolve => {
       if (!hasSakuga || !progress) return resolve();
       if (progress.done) return resolve();
-      progress.addEventListener('sakuga:done', resolve, {once:true});
+      progress.addEventListener('sakuga:done', resolve, { once: true });
       setTimeout(resolve, 1350);
     });
     return animationFinished;
