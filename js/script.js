@@ -1,9 +1,9 @@
-// Main script for portfolio website. Handles theme toggling, focus filtering, copy-to-clipboard, and other interactive features.
-
 (() => {
   'use strict';
 
   const root = document.documentElement;
+  // Convert every action button to the original Sakuga Button when available.
+  // When the external component is unavailable, native buttons stay functional.
   if (customElements.get('sakuga-button')) {
     document.querySelectorAll('button.focus-chip, button.filter, button#copy-portfolio').forEach(button => {
       const fx = document.createElement('sakuga-button');
@@ -62,6 +62,8 @@
     updateFocus();
   }));
 
+  // Theme state is controlled by Sakuga VFX's real 43-frame animated toggle.
+  // A native switch remains available when the external component is unavailable.
   const sakugaThemeToggle = document.getElementById('theme-toggle');
   const nativeThemeToggle = document.getElementById('theme-fallback');
   const themeText = document.getElementById('theme-current');
@@ -88,7 +90,7 @@
   sakugaThemeToggle?.addEventListener('change', () => {
     theme = sakugaThemeToggle.checked ? 'dark' : 'light';
     setStored('portfolio-sakuga-theme', theme);
-    applyTheme(false);
+    applyTheme(false); // Do not restart the genuine Sakuga toggle animation.
   });
   nativeThemeToggle?.addEventListener('click', () => {
     theme = theme === 'dark' ? 'light' : 'dark';
@@ -115,6 +117,7 @@
     });
   }));
 
+  // Independently filter the public code archive.
   document.querySelectorAll('[data-repo-filter]').forEach(button => button.addEventListener('click', () => {
     const filter = button.dataset.repoFilter;
     document.querySelectorAll('[data-repo-filter]').forEach(item => {
@@ -146,7 +149,7 @@
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
     progress.style.width = `${scrollable > 0 ? Math.min(100, window.scrollY / scrollable * 100) : 0}%`;
   }
-  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('scroll', updateProgress, {passive:true});
   window.addEventListener('resize', updateProgress);
   updateProgress();
 
@@ -158,10 +161,12 @@
         entry.target.classList.add('is-visible');
         observer.unobserve(entry.target);
       }
-    }), { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    }), {threshold:0.08, rootMargin:'0px 0px -30px 0px'});
     reveal.forEach(item => observer.observe(item));
   } else reveal.forEach(item => item.classList.add('is-visible'));
 
+  // Genuine Sakuga Tabs handle navigation and keyboard interaction when loaded.
+  // Native anchor navigation is available without the external component.
   const tabBar = document.getElementById('site-tabs');
   const fallbackNav = document.getElementById('nav-fallback');
   const navLinks = [...document.querySelectorAll('.nav-fallback a[href^="#"]')];
@@ -177,7 +182,7 @@
     indicator.style.width = `${active.offsetWidth}px`;
   }
 
-  function activateNav(id, { quiet = true } = {}) {
+  function activateNav(id, {quiet = true} = {}) {
     navLinks.forEach(link => link.classList.toggle('is-current', link.hash === `#${id}`));
     alignFallbackIndicator();
     if (tabBar && customElements.get('sakuga-tabs')) {
@@ -191,8 +196,8 @@
     const section = id && document.getElementById(id);
     if (!section) return;
     manualTabUntil = Date.now() + 1050;
-    activateNav(id, { quiet: false });
-    section.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    activateNav(id, {quiet:false});
+    section.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
     history.replaceState(null, '', `#${id}`);
   });
 
@@ -208,9 +213,9 @@
   if ('IntersectionObserver' in window) {
     const navObserver = new IntersectionObserver(entries => {
       if (Date.now() < manualTabUntil) return;
-      const visible = entries.filter(e => e.isIntersecting);
+      const visible = entries.filter(e=>e.isIntersecting);
       if (visible.length) activateNav(visible.at(-1).target.id);
-    }, { rootMargin: '-18% 0px -62% 0px' });
+    }, {rootMargin:'-18% 0px -62% 0px'});
     document.querySelectorAll('main section[id]').forEach(section => navObserver.observe(section));
   }
   const spotlight = document.getElementById('spotlight');
@@ -218,6 +223,6 @@
     document.addEventListener('pointermove', event => {
       spotlight.style.left = `${event.clientX}px`;
       spotlight.style.top = `${event.clientY}px`;
-    }, { passive: true });
+    }, {passive:true});
   } else if (spotlight) spotlight.hidden = true;
 })();
