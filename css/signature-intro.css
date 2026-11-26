@@ -1,6 +1,7 @@
 /* Homepage-only cinematic signature intro. */
 #signature-intro {
   --signature-color: var(--violet, #9083ed);
+  --kick: clamp(10px, 2.4vw, 30px);
   position: fixed;
   inset: 0;
   z-index: 2147483500;
@@ -26,45 +27,47 @@ html[data-theme="dark"] #signature-intro { --signature-color: var(--violet, #aea
 #signature-intro.is-signed .signature-stage { animation: signature-settle 540ms cubic-bezier(.23,.84,.28,1) both; }
 @keyframes signature-settle {
   0% { transform: scale(1); }
-  55% { transform: scale(1.055); }
-  100% { transform: scale(1.035); }
+  58% { transform: scale(1.07); }
+  100% { transform: scale(1.045); }
 }
 .hungg-signature { width: 100%; height: auto; display: block; overflow: visible; }
 .signature-ink { color: white; }
 .signature-ink path {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
+  opacity: 0;
 }
 #signature-intro.is-writing .signature-ink path {
-  animation: signature-write var(--draw) cubic-bezier(.34,.07,.48,.98) var(--delay) both;
+  animation: signature-write var(--draw) cubic-bezier(.28,.08,.52,.97) var(--delay) forwards;
 }
-@keyframes signature-write { to { stroke-dashoffset: 0; } }
-#signature-intro.is-signed .signature-ink path { animation: none; stroke-dashoffset: 0; }
+@keyframes signature-write { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
+#signature-intro.is-signed .signature-ink path { animation: none; stroke-dashoffset: 0; opacity: 1; }
 #signature-intro.is-color-complete .signature-ink {
   color: var(--signature-color);
   filter: drop-shadow(0 0 8px color-mix(in srgb,var(--signature-color) 62%,transparent));
 }
-#signature-intro.is-impacted .hungg-signature { animation: signature-impact 620ms cubic-bezier(.12,.85,.24,1) both; }
+#signature-intro.is-impacted .hungg-signature { animation: signature-impact 580ms linear both; }
 @keyframes signature-impact {
-  0% { transform: translate(0,0) scale(1.035); }
-  10% { transform: translate(11px,-4px) scale(1.075); }
-  22% { transform: translate(-9px,5px) scale(.985); }
-  34% { transform: translate(6px,-3px) scale(1.02); }
-  48% { transform: translate(-4px,2px) scale(.996); }
-  100% { transform: translate(0,0) scale(1); }
+  0% { transform: translate(0,0) scale(1); }
+  7% { transform: translate(var(--kick,24px),calc(var(--kick,24px) * -.45)) rotate(-1.4deg) scale(1.065,.94); }
+  15% { transform: translate(calc(var(--kick,24px) * -.65),calc(var(--kick,24px) * .36)) rotate(.9deg) scale(.975,1.035); }
+  26% { transform: translate(calc(var(--kick,24px) * .4),calc(var(--kick,24px) * -.23)) rotate(-.55deg) scale(1.018,.99); }
+  40% { transform: translate(calc(var(--kick,24px) * -.22),calc(var(--kick,24px) * .12)) rotate(.3deg); }
+  58% { transform: translate(calc(var(--kick,24px) * .1),-1px); }
+  100% { transform: none; }
 }
 .signature-effects { position:absolute; inset:0; width:100%; height:100%; z-index:2; pointer-events:none; }
 #signature-intro.is-revealing { animation: signature-reveal 850ms cubic-bezier(.52,.02,.22,1) both; pointer-events:none; }
 #signature-intro.is-revealing .signature-stage { animation: signature-zoom 850ms cubic-bezier(.52,.02,.22,1) both; }
 @keyframes signature-zoom {
-  0% { transform: scale(1); opacity:1; }
+  0% { transform: scale(1.045); opacity:1; }
   46% { transform: scale(1.55); opacity:1; }
   100% { transform: scale(9); opacity:0; }
 }
 @keyframes signature-reveal { 0%,34% { opacity:1; } 100% { opacity:0; } }
 @media(max-width:560px) { .signature-stage { width: 93vw; } }
 @media(prefers-reduced-motion:reduce) {
-  #signature-intro .signature-ink path { animation:none!important;stroke-dashoffset:0; }
+  #signature-intro .signature-ink path { animation:none!important;stroke-dashoffset:0;opacity:1; }
   #signature-intro .hungg-signature, #signature-intro .signature-stage { animation:none!important; }
   #signature-intro.is-revealing { animation:signature-reduced-fade 180ms ease-out both; }
   @keyframes signature-reduced-fade { to { opacity:0; } }
@@ -73,9 +76,9 @@ html[data-theme="dark"] #signature-intro { --signature-color: var(--violet, #aea
 /* Comet and handwriting share the same rotated SVG coordinate system. */
 .signature-comet { color: var(--signature-color); pointer-events:none; }
 #signature-trail { color: rgba(255,255,255,.98); }
-#signature-trail { filter: drop-shadow(0 0 4px rgba(255,255,255,.24)); }
-#signature-trail-aura { opacity:.12; }
-#signature-trail-body { opacity:.34; }
+#signature-trail { filter: drop-shadow(0 0 4px rgba(255,255,255,.18)); }
+#signature-trail-aura { opacity:.08; }
+#signature-trail-body { opacity:.26; }
 #signature-gem { filter: drop-shadow(0 0 5px color-mix(in srgb,var(--signature-color) 36%, transparent)); }
 #signature-intro.is-impacted #signature-gem { filter: drop-shadow(0 0 7px color-mix(in srgb,var(--signature-color) 42%, transparent)); }
 
@@ -98,3 +101,9 @@ html[data-theme="dark"] #signature-intro { --signature-color: var(--violet, #aea
 @media (prefers-reduced-motion: reduce) {
   #signature-screen-flash, #signature-star-flare { display: none !important; }
 }
+
+/* A luminous comet contracts into one clean, permanent white ink stroke. */
+#signature-trail-core { stroke-width:3.8; }
+#signature-trail-aura { opacity:.22; }
+#signature-trail-body { opacity:.84; }
+#signature-trail-lines { opacity:.65; }

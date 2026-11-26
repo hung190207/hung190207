@@ -60,7 +60,7 @@
   const lines = document.getElementById('signature-trail-lines');
   const starFlare = document.getElementById('signature-star-flare');
   const screenFlash = document.getElementById('signature-screen-flash');
-  const AXIS_Y = 162, CONTACT_X = 250, LODGE_X = 592, FINAL_TAIL = 38;
+  const AXIS_Y = 145, CONTACT_X = 155, LODGE_X = 568, FINAL_TAIL = 92;
   const easeOut = t => 1 - Math.pow(1-t, 3);
   function screenPoint(x, y) {
     const matrix = axis.getScreenCTM();
@@ -69,93 +69,95 @@
   }
   // The trail is geometry inside the same SVG as the ink. It is never erased
   // at the end of the particle animation and zooms with the complete logo.
-  function drawComet(x, tailX, width, alpha=1) {
-    // The star travels toward increasing x along the -24 degree axis.
-    // Its trail must extend in the opposite direction, toward the H.
-    const y=AXIS_Y, from=x-9, end=Math.min(from-1,tailX), span=from-end;
-    const mid=from-span*.48, shoulder=from-span*.16;
+  function drawComet(x, tailX, energy=1, alpha=1) {
+    const y=AXIS_Y, from=x-6, end=Math.min(from-1,tailX), span=from-end;
+    const shoulder=from-span*.12, mid=from-span*.54;
+    const width=18*energy+1.5;
     gem.setAttribute('transform',`translate(${x} ${y})`);
     gem.setAttribute('opacity',alpha);
-    trail.setAttribute('opacity',alpha);
-    aura.setAttribute('d',`M${from} ${y} L${shoulder} ${y-width*1.7} L${mid} ${y-width*1.1} L${end} ${y-3} L${end-18} ${y} L${mid} ${y+width*1.2} L${shoulder} ${y+width*1.5} Z`);
-    body.setAttribute('d',`M${from} ${y} L${shoulder} ${y-width*.82} L${mid} ${y-width*.56} L${end} ${y-1} L${end+21} ${y+3} L${mid} ${y+width*.52} L${shoulder} ${y+width*.83} Z`);
-    core.setAttribute('d',`M${from} ${y} L${end+8} ${y}`);
-    lines.setAttribute('d',`M${from-span*.06} ${y-4} L${end+35} ${y-5} M${from-span*.19} ${y+5} L${end+18} ${y+4} M${shoulder} ${y-11} L${mid-span*.22} ${y-8} M${shoulder-12} ${y+12} L${mid-span*.28} ${y+7}`);
+    trail.setAttribute('opacity',1);
+    aura.style.opacity=String(energy*.38);
+    body.style.opacity=String(energy*.86);
+    lines.style.opacity=String(energy*.7);
+    core.style.opacity=String(.78+.22*(1-energy));
+    aura.setAttribute('d',`M${from} ${y} Q${shoulder} ${y-width*1.7} ${mid} ${y-width*.8} L${end-28} ${y+5} Q${mid} ${y+width*.9} ${shoulder} ${y+width*1.5} Z`);
+    body.setAttribute('d',`M${from} ${y} L${shoulder} ${y-width*.64} Q${mid} ${y-width*.6} ${end} ${y+4} Q${mid} ${y+width*.3} ${shoulder} ${y+width*.5} Z`);
+    core.setAttribute('d',`M${end} ${y+4} C${end+span*.29} ${y-4} ${end+span*.72} ${y+1} ${from} ${y}`);
+    lines.setAttribute('d',`M${from} ${y-3} L${end+span*.22} ${y-width*.47} M${shoulder} ${y+width*.42} L${end+20} ${y+5} M${from-22} ${y-width*.52} L${mid-22} ${y-width*.73}`);
   }
-  function particleStar(x,y,size,rotation,color,alpha) {
-    ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.globalAlpha=alpha;
-    ctx.beginPath();ctx.moveTo(0,-size);ctx.lineTo(size*.27,-size*.27);ctx.lineTo(size,0);
-    ctx.lineTo(size*.27,size*.27);ctx.lineTo(0,size);ctx.lineTo(-size*.27,size*.27);
-    ctx.lineTo(-size,0);ctx.lineTo(-size*.27,-size*.27);ctx.closePath();
-    ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=size*1.2;ctx.fill();ctx.restore();
+  function shard(b,t,alpha,unit) {
+    const px=b.x+b.vx*t, py=b.y+b.vy*t+54*t*t;
+    const size=b.size*unit;
+    ctx.save();ctx.translate(px,py);ctx.rotate(b.angle+b.spin*t);ctx.globalAlpha=alpha;
+    ctx.shadowColor=b.color;ctx.shadowBlur=size*1.6;ctx.fillStyle=b.color;
+    ctx.beginPath();ctx.moveTo(-size*.65,-size*.25);ctx.lineTo(size*.7,-size*.6);ctx.lineTo(size*.28,size*.95);ctx.lineTo(-size*.3,size*.55);ctx.closePath();ctx.fill();ctx.restore();
+    ctx.save();ctx.globalAlpha=alpha*.22;ctx.strokeStyle=b.color;ctx.lineWidth=Math.max(.6,size*.24);ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px-b.vx*.025,py-b.vy*.025);ctx.stroke();ctx.restore();
   }
-  // One slower, luminous revolution followed by a soft screen flash.
-  // The star arrives only after the signature has finished drawing and rested.
-  function drawStarBlink(x, elapsed) {
-    const spinStart=1120, spinEnd=1940, peak=2030, end=2210;
-    const spin=clamp((elapsed-spinStart)/(spinEnd-spinStart));
-    const flash=elapsed<spinEnd || elapsed>=end ? 0 :
-      elapsed<=peak ? (elapsed-spinEnd)/(peak-spinEnd) :
-      ((end-elapsed)/(end-peak))**1.5;
-    if(screenFlash) screenFlash.style.opacity=String(.16*flash);
-    if(elapsed<spinStart || elapsed>=end) {
-      starFlare.setAttribute('opacity','0');
-    } else {
-      const fade=elapsed<=peak ? 1 : clamp((end-elapsed)/(end-peak));
-      const alpha=elapsed<spinEnd ? lerp(.22,.86,Math.min(1,spin*4)) : lerp(.86,1,flash)*fade;
-      const size=lerp(.67,.85,Math.sin(Math.PI*spin/2)) + .04*flash;
-      starFlare.setAttribute('transform',`translate(${x} ${AXIS_Y}) rotate(${360*spin}) scale(${size})`);
-      starFlare.setAttribute('opacity',String(alpha));
+  const SPIN_START=440, SPIN_END=1140, FLASH_START=920, FLASH_PEAK=975, FLASH_END=1120;
+  function drawStarBlink(x,elapsed) {
+    const spin=clamp((elapsed-SPIN_START)/(SPIN_END-SPIN_START));
+    const flash=elapsed<FLASH_START || elapsed>=FLASH_END ? 0 : elapsed<=FLASH_PEAK ? (elapsed-FLASH_START)/(FLASH_PEAK-FLASH_START) : ((FLASH_END-elapsed)/(FLASH_END-FLASH_PEAK))**1.5;
+    const pos=screenPoint(x,AXIS_Y);
+    if(screenFlash){
+      // A small local source blooms into a subdued screen-wide flash.
+      const bloom=clamp((elapsed-FLASH_START)/55);
+      screenFlash.style.background=`radial-gradient(circle at ${pos.x}px ${pos.y}px, rgba(255,255,255,${.52*(1-bloom)+.3}) 0%, rgba(255,255,255,.14) ${Math.round(15+85*bloom)}%, rgba(255,255,255,.08) 100%)`;
+      screenFlash.style.opacity=String(flash*.65);
     }
-    if(elapsed>=peak && !intro.classList.contains('is-color-complete')) {
-      intro.classList.add('is-color-complete');
+    if(elapsed<SPIN_START || elapsed>=SPIN_END+120)starFlare.setAttribute('opacity','0');
+    else {
+      const fade=elapsed>SPIN_END?1-clamp((elapsed-SPIN_END)/120):1;
+      starFlare.setAttribute('transform',`translate(${x} ${AXIS_Y}) rotate(${360*spin}) scale(${.66+.14*Math.sin(spin*Math.PI/2)+.055*flash})`);
+      starFlare.setAttribute('opacity',String((.32+.5*Math.min(1,spin*3)+.16*flash)*fade));
     }
+    if(elapsed>=FLASH_PEAK)intro.classList.add('is-color-complete');
   }
   function impactEffect() {
-    if(!axis||!gem||!trail||!starFlare) {intro.classList.add('is-impacted','is-color-complete');return sleep(400);}
-    return new Promise(resolve => {
-      const duration=2920, contact=1320/duration, stop=1790/duration, particles=[];
+    if(!axis||!gem||!trail||!starFlare) {intro.classList.add('is-color-complete');return sleep(200);}
+    return new Promise(resolve=>{
+      const duration=1640, contact=230, stop=485, particles=[];
       const themeColor=getComputedStyle(intro).getPropertyValue('--signature-color').trim()||'#9083ed';
       const scale=Math.max(.01,Math.hypot(axis.getScreenCTM()?.a||1,axis.getScreenCTM()?.b||0));
-      const initialX=CONTACT_X-Math.hypot(w,h)/scale*.73-210;
-      let start=null,hit=false,hitTime=0;
-      function createBurst(x,y) {
-        for(let i=0;i<22;i++) {
-          const angle=random(-Math.PI*.95,Math.PI*.35),speed=random(26,155);
-          particles.push({x,y,vx:Math.cos(angle)*speed+70,vy:Math.sin(angle)*speed-25,
-            size:random(1.0,3.2),life:random(.24,.62),angle:random(0,Math.PI),spin:random(-5.5,5.5)});
+      const initialX=CONTACT_X-Math.hypot(w,h)/scale*.73-120;
+      let start=null,hit=false;
+      const unit=Math.max(.42,Math.min(w/950,1.25));
+      function burst(x,y,count,now,travel=1){
+        for(let i=0;i<count;i++){
+          const angle=random(0,Math.PI*2), speed=random(55,360)*unit*travel;
+          particles.push({x,y,born:now,vx:Math.cos(angle)*speed+68*unit,vy:Math.sin(angle)*speed-32*unit,size:random(1.1,5.7),life:random(.38,.88),angle:random(0,Math.PI*2),spin:random(-10,10),color:i%4===0?themeColor:'#fff'});
         }
       }
-      function frame(now) {
+      let second=false;
+      function frame(now){
         if(intro.hidden){resolve();return;}
         if(start===null)start=now;
-        const elapsed=now-start,p=clamp(elapsed/duration);
+        const elapsed=now-start;
         if(ctx)ctx.clearRect(0,0,w,h);
-        let x,tailX,width,alpha;
-        if(p<contact){
-          x=lerp(initialX,CONTACT_X,p/contact);tailX=x-180;width=6.2;alpha=.72;
+        let x,tailX,energy,alpha;
+        if(elapsed<contact){
+          x=lerp(initialX,CONTACT_X,(elapsed/contact)**1.6);tailX=x-190;energy=1;alpha=.98;
         }else{
-          if(!hit){hit=true;hitTime=elapsed;const c=screenPoint(CONTACT_X,AXIS_Y);createBurst(c.x,c.y);}
-          const q=easeOut(clamp((p-contact)/(stop-contact)));
-          x=lerp(CONTACT_X,LODGE_X,q);tailX=lerp(CONTACT_X-180,FINAL_TAIL,q);width=lerp(6.2,4.8,q);alpha=lerp(.72,.6,q);
-        }
-        drawComet(x,tailX,width,alpha);
-        drawStarBlink(x,elapsed);
-        if(hit&&ctx){
-          const t=(elapsed-hitTime)/1000,c=screenPoint(CONTACT_X,AXIS_Y);
-          const unit=Math.max(.5,Math.min(w/1000,1.05));
-          for(const b of particles){
-            if(t>b.life)continue;
-            const alpha=Math.pow(1-t/b.life,1.55),px=b.x+b.vx*t,py=b.y+b.vy*t+34*t*t;
-            particleStar(px,py,b.size*unit,b.angle+t*b.spin,themeColor,alpha*.62);
+          if(!hit){
+            hit=true;const c=screenPoint(CONTACT_X,AXIS_Y);burst(c.x,c.y,58,elapsed);
+            intro.classList.add('is-impacted');
           }
+          const q=easeOut(clamp((elapsed-contact)/(stop-contact)));
+          x=lerp(CONTACT_X,LODGE_X,q);tailX=lerp(CONTACT_X-190,FINAL_TAIL,q);energy=1-clamp((elapsed-stop+50)/270);alpha=lerp(.98,.70,q);
+          if(!second && elapsed>=contact+90){second=true;const c=screenPoint(340,AXIS_Y);burst(c.x,c.y,27,elapsed,.68);}
         }
-        if(p<1)requestAnimationFrame(frame);else{
-          drawComet(LODGE_X,FINAL_TAIL,4.8,.6);
-          if(ctx)ctx.clearRect(0,0,w,h);
-          starFlare.setAttribute('opacity','0');
-          if(screenFlash) screenFlash.style.opacity='0';
-          intro.classList.add('is-lodged','is-color-complete');resolve();
+        drawComet(x,tailX,energy,alpha);drawStarBlink(x,elapsed);
+        if(ctx&&hit&&elapsed<FLASH_END){
+          const age=(elapsed-contact)/1000, c=screenPoint(CONTACT_X,AXIS_Y);
+          if(age<.23){
+            const fade=(1-age/.23)**2,r=(24+age*360)*unit;
+            const glow=ctx.createRadialGradient(c.x,c.y,0,c.x,c.y,r);
+            glow.addColorStop(0,`rgba(255,255,255,${fade*.75})`);glow.addColorStop(.25,`rgba(255,255,255,${fade*.18})`);glow.addColorStop(1,'transparent');
+            ctx.fillStyle=glow;ctx.fillRect(c.x-r,c.y-r,r*2,r*2);
+          }
+          for(const b of particles){const t=(elapsed-b.born)/1000;if(t<0||t>b.life)continue;const fade=Math.pow(1-t/b.life,.95)* (1-clamp((elapsed-FLASH_PEAK)/(FLASH_END-FLASH_PEAK)));shard(b,t,fade,unit);}
+        }
+        if(elapsed<duration)requestAnimationFrame(frame);else{
+          drawComet(LODGE_X,FINAL_TAIL,0,.7);if(ctx)ctx.clearRect(0,0,w,h);starFlare.setAttribute('opacity','0');if(screenFlash)screenFlash.style.opacity='0';intro.classList.add('is-lodged','is-color-complete');resolve();
         }
       }
       requestAnimationFrame(frame);
@@ -165,11 +167,13 @@
     try {
       // Start only after the loader's first layout; drawing is independent of CDN scripts.
       intro.classList.add('is-writing');
-      await Promise.all([sleep(reduced?150:3100),resources]);
+      await sleep(reduced?150:1200);
       if(intro.hidden)return cleanup();
       intro.classList.add('is-signed');
-      await sleep(reduced?60:760);
-      if(!reduced)await impactEffect();else intro.classList.add('is-impacted','is-color-complete');
+      await sleep(reduced?60:500);
+      if(!reduced)await impactEffect();else { drawComet(LODGE_X,FINAL_TAIL,0,.7); intro.classList.add('is-color-complete'); }
+      if(intro.hidden)return cleanup();
+      await resources;
       if(intro.hidden)return cleanup();
       document.body.classList.remove('is-preloading');
       intro.classList.add('is-revealing');
