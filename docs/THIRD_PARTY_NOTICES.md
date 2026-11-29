@@ -2,7 +2,7 @@
 
 ## Sakuga VFX
 
-The portfolio uses the Sakuga Button, Sakuga Tabs, Sakuga Progress, and Sakuga Toggle web components served from a pinned GitHub commit through jsDelivr. Their animation code is **not** included in the ZIP: it is loaded by the browser through the external CDN at runtime. The page provides native-button, theme-switch, and progress-bar fallbacks if the library cannot be loaded.
+The portfolio bundles the Sakuga Button, Tabs, Progress and Toggle components from commit `c3dabb173928a3ad2372183103caf2e6f50953d0` in `js/vendor/`. The license is also included at `js/vendor/LICENSE`.
 
 - Project: https://github.com/finktheartist/sakuga-vfx
 - Author: Justin Finkelman
@@ -34,3 +34,7 @@ SOFTWARE.
 ## Dimensional Drawing
 
 The CV orthographic drawing, camera animation and exploded text-layer interaction are original code inspired by the dimensional drawing concept described at https://github.com/enesozturk/dimensional-drawing (MIT, © Enes Ozturk). No original motion assets or code from that repository are included in this project.
+
+## Nunito
+
+The local Nunito fonts are distributed under the SIL Open Font License. See `assets/fonts/nunito-OFL.txt`.

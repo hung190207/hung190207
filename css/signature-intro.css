@@ -32,16 +32,26 @@ html[data-theme="dark"] #signature-intro { --signature-color: var(--violet, #aea
 }
 .hungg-signature { width: 100%; height: auto; display: block; overflow: visible; }
 .signature-ink { color: white; }
-.signature-ink path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  opacity: 0;
+/* The same embedded face is used for both the animated ink and the hero. */
+.signature-face, .hero h1 .signature-word {
+  font-family: "Archive Signature", cursive;
+  font-style: normal;
+  font-weight: 400;
+  font-synthesis: none;
+  font-feature-settings: "calt" 1, "kern" 0;
+  letter-spacing: 0;
 }
-#signature-intro.is-writing .signature-ink path {
-  animation: signature-write var(--draw) cubic-bezier(.28,.08,.52,.97) var(--delay) forwards;
+.hero h1 .signature-word {
+  display: inline-block;
+  font-size: 1.04em;
+  line-height: .92;
+  vertical-align: -.08em;
+  color: var(--violet);
+  text-shadow: none;
 }
-@keyframes signature-write { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
-#signature-intro.is-signed .signature-ink path { animation: none; stroke-dashoffset: 0; opacity: 1; }
+#signature-writing path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.signature-nib { filter: drop-shadow(0 0 1.8px #fff); }
+#signature-intro.is-signed .signature-face { mask: none; }
 #signature-intro.is-color-complete .signature-ink {
   color: var(--signature-color);
   filter: drop-shadow(0 0 8px color-mix(in srgb,var(--signature-color) 62%,transparent));
@@ -67,13 +77,14 @@ html[data-theme="dark"] #signature-intro { --signature-color: var(--violet, #aea
 @keyframes signature-reveal { 0%,34% { opacity:1; } 100% { opacity:0; } }
 @media(max-width:560px) { .signature-stage { width: 93vw; } }
 @media(prefers-reduced-motion:reduce) {
-  #signature-intro .signature-ink path { animation:none!important;stroke-dashoffset:0;opacity:1; }
+  #signature-intro .signature-face { mask: none; }
+  #signature-intro .signature-nib { display: none; }
   #signature-intro .hungg-signature, #signature-intro .signature-stage { animation:none!important; }
   #signature-intro.is-revealing { animation:signature-reduced-fade 180ms ease-out both; }
   @keyframes signature-reduced-fade { to { opacity:0; } }
 }
 
-/* Comet and handwriting share the same rotated SVG coordinate system. */
+/* The comet cuts across the handwriting on its original diagonal. */
 .signature-comet { color: var(--signature-color); pointer-events:none; }
 #signature-trail { color: rgba(255,255,255,.98); }
 #signature-trail { filter: drop-shadow(0 0 4px rgba(255,255,255,.18)); }
