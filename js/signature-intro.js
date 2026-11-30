@@ -29,7 +29,7 @@
     return;
   }
   if (legacy) legacy.hidden = true;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const sleep = ms => new Promise(resolve => setTimeout(resolve,ms));
   const loaded = async () => {
     if (document.readyState !== 'complete') await new Promise(resolve => window.addEventListener('load',resolve,{once:true}));
@@ -129,8 +129,18 @@
         }
       }
       let second=false;
+      function settle() {
+        drawComet(LODGE_X, FINAL_TAIL, 0, .7);
+        if (ctx) ctx.clearRect(0, 0, w, h);
+        gem.firstElementChild.setAttribute('transform', 'scale(.62)');
+        starFlare.setAttribute('opacity', '0');
+        if (screenFlash) screenFlash.style.opacity = '0';
+        intro.classList.add('is-lodged', 'is-color-complete');
+        resolve();
+      }
       function frame(now){
         if(intro.hidden){resolve();return;}
+        if(motion.matches){settle();return;}
         if(start===null)start=now;
         const elapsed=now-start;
         if(ctx)ctx.clearRect(0,0,w,h);
@@ -157,52 +167,149 @@
           }
           for(const b of particles){const t=(elapsed-b.born)/1000;if(t<0||t>b.life)continue;const fade=Math.pow(1-t/b.life,.95)* (1-clamp((elapsed-FLASH_PEAK)/(FLASH_END-FLASH_PEAK)));shard(b,t,fade,unit);}
         }
-        if(elapsed<duration)requestAnimationFrame(frame);else{
-          drawComet(LODGE_X,FINAL_TAIL,0,.7);if(ctx)ctx.clearRect(0,0,w,h);starFlare.setAttribute('opacity','0');if(screenFlash)screenFlash.style.opacity='0';intro.classList.add('is-lodged','is-color-complete');resolve();
-        }
+        if(elapsed<duration)requestAnimationFrame(frame);else settle();
       }
       requestAnimationFrame(frame);
     });
   }
   async function writeSignature() {
-    // Load the tiny, embedded face before putting the pen down.
     if (document.fonts) await document.fonts.load('144px "Archive Signature"', 'Hungg');
-    if (reduced || intro.hidden) return;
-    const nib = intro.querySelector('.signature-nib');
-    const strokes = Array.from(intro.querySelectorAll('#signature-writing path'), path => ({
-      path,
-      length: path.getTotalLength(),
-      duration: Number(path.dataset.ms),
-      origin: path.transform.baseVal.consolidate().matrix
-    }));
-    await sleep(85);
+    if (motion.matches || intro.hidden) return;
+
+    const pen = intro.querySelector('#signature-pen');
+    const nib = intro.querySelector('#signature-nib');
+    const gradient = intro.querySelector('#signature-wet-ink');
+    const approach = intro.querySelector('#signature-approach');
+    const lift = intro.querySelector('#signature-pen-lift');
+    const flourish = intro.querySelector('#signature-finish');
+    const dryInk = intro.querySelector('#signature-dry-ink');
+    const [capital, ...letters] = intro.querySelectorAll('#signature-writing path');
+    const paths = [approach, capital, lift, ...letters, flourish];
+    let distance = 0;
+    let duration = 0;
+
+    const xy = (x, y) => x.toFixed(2) + ',' + y.toFixed(2);
+    function edges(points, radiusAt) {
+      const left = [], right = [];
+      const end = points.length - 1;
+      for (let i = 0; i <= end; i++) {
+        const p = points[i], before = points[Math.max(0, i - 1)], after = points[Math.min(end, i + 1)];
+        const dx = after.x - before.x, dy = after.y - before.y;
+        const norm = Math.hypot(dx, dy) || 1;
+        const radius = radiusAt(i / end, dy / norm);
+        const nx = -dy / norm * radius, ny = dx / norm * radius;
+        left.push(xy(p.x + nx, p.y + ny));
+        right.push(xy(p.x - nx, p.y - ny));
+      }
+      return {left, right};
+    }
+
+    // Use the same lengths for the wet nib and the deposited ink. Cache points once,
+    // in the word's local space, so a resize cannot detach the tip from the letters.
+    const route = paths.map(path => {
+      const length = path.getTotalLength();
+      const ms = Number(path.dataset.ms);
+      const count = Math.max(2, Math.ceil(length / 1.65));
+      const matrix = path.transform.baseVal.consolidate()?.matrix;
+      const points = Array.from({length: count + 1}, (_, i) => {
+        const p = path.getPointAtLength(length * i / count);
+        return matrix ? p.matrixTransform(matrix) : p;
+      });
+      const stroke = {path, points, length, ms, distance, start: duration};
+      const width = Number(path.dataset.width);
+      if (width) {
+        stroke.mark = document.createElementNS(pen.namespaceURI, 'path');
+        dryInk.append(stroke.mark);
+        // The same downstroke pressure and end tapers used to draw the embedded face.
+        stroke.edges = edges(points, (u, directionY) => {
+          const pressure = .63 + .51 * (.5 + .5 * directionY);
+          const taper = .24 + .76 * Math.min(1, u / .038, (1 - u) / .045) ** .68;
+          return width * .5 * pressure * taper;
+        });
+      }
+      distance += length;
+      duration += ms;
+      return stroke;
+    });
+
+    function pointOn(points, fraction) {
+      const at = clamp(fraction) * (points.length - 1);
+      const i = Math.min(Math.floor(at), points.length - 2);
+      return {x: lerp(points[i].x, points[i + 1].x, at - i), y: lerp(points[i].y, points[i + 1].y, at - i)};
+    }
+
+    function tipAt(travelled, index) {
+      while (index > 0 && travelled < route[index].distance) index--;
+      const stroke = route[index];
+      return pointOn(stroke.points, (travelled - stroke.distance) / stroke.length);
+    }
+
+    function reveal(stroke, fraction) {
+      if (stroke.path === flourish) {
+        flourish.style.visibility = 'visible';
+        flourish.style.strokeDashoffset = String(1 - fraction);
+      }
+      if (!stroke.mark || fraction <= 0) return;
+      // Grow just this stroke. A word-wide mask would uncover future letters at crossings.
+      const count = 1 + Math.floor(fraction * (stroke.points.length - 1));
+      const left = stroke.edges.left.slice(0, count);
+      const right = stroke.edges.right.slice(0, count).reverse();
+      if (fraction < 1) {
+        const tip = pointOn(stroke.points, fraction);
+        left.push(xy(tip.x, tip.y));
+      }
+      stroke.mark.setAttribute('d', 'M' + left.join(' L') + ' L' + right.join(' L') + ' Z');
+    }
+
+    function wetStroke(index, t, fraction) {
+      const stroke = route[index];
+      const head = stroke.distance + fraction * stroke.length;
+      const speed = stroke.length / stroke.ms * (1 - .48 * Math.cos(2 * Math.PI * t));
+      const easingOff = stroke.path === flourish ? Math.min(1, (1 - t) / .30) : 1;
+      const contact = stroke.path === lift ? 1 - .86 * Math.sin(Math.PI * t) : 1;
+      const maxTail = stroke.path === approach ? 73 : 32;
+      const tail = Math.min(head, (8 + (maxTail - 8) * (1 - Math.exp(-speed))) * easingOff);
+
+      // A tapered sliver bends around the actual pen track, including the joins.
+      // Downstrokes press wider; the lifted pen leaves no line between the strokes of H.
+      const spine = Array.from({length: 19}, (_, i) => tipAt(head - tail * (1 - i / 18), index));
+      const {left, right} = edges(spine, (u, directionY) => {
+        const pressure = (2.12 + .64 * directionY) * (.52 + .68 * u) * Math.sin(Math.PI * u) ** .72;
+        return pressure * easingOff * (.7 + .3 * contact);
+      });
+      const first = spine[0], last = spine[18];
+      gradient.setAttribute('x1', first.x);
+      gradient.setAttribute('y1', first.y);
+      gradient.setAttribute('x2', last.x);
+      gradient.setAttribute('y2', last.y);
+      const visibility = Math.min(1, head / 12) * easingOff;
+      pen.setAttribute('d', 'M' + left.join(' L') + ' L' + right.reverse().join(' L') + ' Z');
+      pen.setAttribute('opacity', (visibility * contact).toFixed(3));
+      // The round nib stays visible while the pen is lifted between the two strokes of H.
+      nib.setAttribute('transform', `translate(${last.x} ${last.y}) scale(${(.82 + .18 * contact) * easingOff})`);
+      nib.setAttribute('opacity', (visibility * (.7 + .3 * contact)).toFixed(3));
+    }
+
     return new Promise(resolve => {
-      let index = 0;
-      let started;
+      let index = 0, started;
       function frame(now) {
-        if (intro.hidden) return resolve();
         if (started === undefined) started = now;
-        let elapsed = now - started;
-        // A slow frame or background tab can finish more than one stroke.
-        while (index < strokes.length && elapsed >= strokes[index].duration) {
-          const stroke = strokes[index++];
-          stroke.path.style.strokeDashoffset = '0';
-          started += stroke.duration;
-          elapsed = now - started;
+        const elapsed = now - started;
+        while (index < route.length && (elapsed >= route[index].start + route[index].ms || motion.matches)) {
+          reveal(route[index++], 1);
         }
-        if (index === strokes.length) {
+        if (intro.hidden || index === route.length) {
+          pen.setAttribute('opacity', '0');
+          pen.removeAttribute('d');
           nib.setAttribute('opacity', '0');
-          return resolve();
+          resolve();
+          return;
         }
-        const { path, duration, length, origin } = strokes[index];
-        const time = elapsed / duration;
-        // Ease only at the ends. The pen keeps its momentum through the middle of the line.
-        const distance = time - 0.56 * Math.sin(time * 2 * Math.PI) / (2 * Math.PI);
-        path.style.strokeDashoffset = String(1 - distance);
-        const tip = path.getPointAtLength(length * distance).matrixTransform(origin);
-        nib.setAttribute('cx', tip.x);
-        nib.setAttribute('cy', tip.y);
-        nib.setAttribute('opacity', String(.74 * Math.min(1, time * 12, (1 - time) * 14)));
+        const stroke = route[index];
+        const t = clamp((elapsed - stroke.start) / stroke.ms);
+        const fraction = t - .48 * Math.sin(2 * Math.PI * t) / (2 * Math.PI);
+        reveal(stroke, fraction);
+        wetStroke(index, t, fraction);
         requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
@@ -214,14 +321,14 @@
       await writeSignature();
       if(intro.hidden)return cleanup();
       intro.classList.add('is-signed');
-      await sleep(reduced ? 60 : 290);
-      if(!reduced)await impactEffect();else { drawComet(LODGE_X,FINAL_TAIL,0,.7); intro.classList.add('is-color-complete'); }
+      await sleep(motion.matches ? 60 : 290);
+      if(!motion.matches)await impactEffect();else { drawComet(LODGE_X,FINAL_TAIL,0,.7); intro.classList.add('is-color-complete'); }
       if(intro.hidden)return cleanup();
       await resources;
       if(intro.hidden)return cleanup();
       document.body.classList.remove('is-preloading');
       intro.classList.add('is-revealing');
-      await sleep(reduced?200:880);
+      await sleep(motion.matches?200:880);
       cleanup();
     }catch(error){console.warn('Signature intro skipped:',error);cleanup();}
   }

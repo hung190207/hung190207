@@ -49,9 +49,16 @@ html[data-theme="dark"] #signature-intro { --signature-color: var(--violet, #aea
   color: var(--violet);
   text-shadow: none;
 }
-#signature-writing path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.signature-nib { filter: drop-shadow(0 0 1.8px #fff); }
-#signature-intro.is-signed .signature-face { mask: none; }
+#signature-intro .signature-face { visibility: hidden; }
+#signature-finish {
+  visibility: hidden;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+#signature-pen, #signature-nib { pointer-events: none; }
+#signature-intro.is-signed .signature-face { visibility: visible; }
+#signature-intro.is-signed #signature-dry-ink { display: none; }
+#signature-intro.is-signed #signature-finish { visibility: visible; stroke-dashoffset: 0; }
 #signature-intro.is-color-complete .signature-ink {
   color: var(--signature-color);
   filter: drop-shadow(0 0 8px color-mix(in srgb,var(--signature-color) 62%,transparent));
@@ -77,8 +84,9 @@ html[data-theme="dark"] #signature-intro { --signature-color: var(--violet, #aea
 @keyframes signature-reveal { 0%,34% { opacity:1; } 100% { opacity:0; } }
 @media(max-width:560px) { .signature-stage { width: 93vw; } }
 @media(prefers-reduced-motion:reduce) {
-  #signature-intro .signature-face { mask: none; }
-  #signature-intro .signature-nib { display: none; }
+  #signature-intro .signature-face { visibility: visible; }
+  #signature-intro #signature-dry-ink, #signature-intro #signature-nib, #signature-intro #signature-pen { display: none; }
+  #signature-intro #signature-finish { visibility: visible; stroke-dashoffset: 0; }
   #signature-intro .hungg-signature, #signature-intro .signature-stage { animation:none!important; }
   #signature-intro.is-revealing { animation:signature-reduced-fade 180ms ease-out both; }
   @keyframes signature-reduced-fade { to { opacity:0; } }

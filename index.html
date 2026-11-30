@@ -70,19 +70,35 @@ try {
 </g>
 <g class="signature-ink" transform="translate(42 58) scale(1.28)">
   <defs>
-    <mask id="signature-writing" maskUnits="userSpaceOnUse" x="-12" y="-16" width="480" height="184">
-      <g fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-      <path transform="translate(0 0)" d="M 220 53 C 178 60 88 78 46 81 C 30 82 31 77 48 75 C 72 72 112 73 108 90 C 107 98 101 106 97 109 C 102 88 121 55 126 29 C 132 1 118 -5 96 1 C 60 10 24 43 11 76 C -3 110 9 132 42 133 C 85 135 148 113 215 98 C 261 88 302 80 327 85 C 333 86 337 89 337 93" data-ms="231" pathLength="1"/>
-      <path transform="translate(0 0)" d="M 148 47 C 141 64 122 96 127 103 C 130 108 141 97 146 90" data-ms="67" pathLength="1"/>
-      <path transform="translate(146 0)" d="M 0 90 C 5 84 12 73 16 66 C 13 76 1 98 5 102 C 10 107 28 86 39 69 C 35 80 24 99 28 102 C 32 105 42 96 47 90" data-ms="173" pathLength="1"/>
-      <path transform="translate(193 0)" d="M 0 90 C 6 83 12 73 15 67 C 13 77 4 95 3 101 C 15 87 29 68 38 67 C 47 66 28 94 30 100 C 32 107 45 96 50 90" data-ms="179" pathLength="1"/>
-      <path transform="translate(243 0)" d="M 0 90 C 7 81 20 65 30 66 C 41 67 29 85 18 94 C 7 104 -2 104 1 94 C 4 83 22 65 32 68 C 38 69 34 77 30 83 C 22 98 8 124 -9 140 C -22 153 -35 153 -30 143 C -24 129 -5 119 12 109 C 29 100 42 92 51 85 C 57 80 60 78 62 76 C 61 80 57 86 54 90" data-ms="207" pathLength="1"/>
-      <path transform="translate(297 0)" d="M 0 90 C 7 81 20 65 30 66 C 41 67 29 85 18 94 C 7 104 -2 104 1 94 C 4 83 22 65 32 68 C 38 69 34 77 30 83 C 22 98 8 124 -9 140 C -22 153 -35 153 -30 143 C -24 129 -5 119 12 109 C 29 100 42 92 51 85 C 66 72 75 65 82 64 C 87 63 79 75 85 79 C 95 86 121 74 151 62" data-ms="259" pathLength="1"/>
-      </g>
-    </mask>
+    <linearGradient id="signature-wet-ink" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a4dbef" stop-opacity="0"/>
+      <stop offset=".27" stop-color="#a8e7f0" stop-opacity=".68"/>
+      <stop offset=".65" stop-color="#e6fafe"/>
+      <stop offset=".92" stop-color="#ffffff"/>
+    </linearGradient>
+    <radialGradient id="signature-nib-light">
+      <stop offset=".34" stop-color="#fff"/>
+      <stop offset=".45" stop-color="#e1f9ff"/>
+      <stop offset=".49" stop-color="#bce9f4" stop-opacity=".94"/>
+      <stop offset=".53" stop-color="#a8e7f0" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#a8e7f0" stop-opacity="0"/>
+    </radialGradient>
+    <path id="signature-approach" d="M -42 207 C 17 123 163 -29 261 -31 C 328 -32 294 40 220 53" data-ms="630"/>
+    <path id="signature-pen-lift" d="M 337 93 C 337 110 292 90 243 65 S 160 15 148 47" data-ms="170"/>
+    <g id="signature-writing">
+      <path transform="translate(0 0)" d="M 220 53 C 178 60 88 78 46 81 C 30 82 31 77 48 75 C 72 72 112 73 108 90 C 107 98 101 106 97 109 C 102 88 121 55 126 29 C 132 1 118 -5 96 1 C 60 10 24 43 11 76 C -3 110 9 132 42 133 C 85 135 148 113 215 98 C 261 88 302 80 327 85 C 333 86 337 89 337 93" data-ms="550" data-width="2.05"/>
+      <path transform="translate(0 0)" d="M 148 47 C 141 64 122 96 127 103 C 130 108 141 97 146 90" data-ms="100" data-width="2.22"/>
+      <path transform="translate(146 0)" d="M 0 90 C 5 84 12 73 16 66 C 13 76 1 98 5 102 C 10 107 28 86 39 69 C 35 80 24 99 28 102 C 32 105 42 96 47 90" data-ms="330" data-width="2.24"/>
+      <path transform="translate(193 0)" d="M 0 90 C 6 83 12 73 15 67 C 13 77 4 95 3 101 C 15 87 29 68 38 67 C 47 66 28 94 30 100 C 32 107 45 96 50 90" data-ms="370" data-width="2.24"/>
+      <path transform="translate(243 0)" d="M 0 90 C 7 81 20 65 30 66 C 41 67 29 85 18 94 C 7 104 -2 104 1 94 C 4 83 22 65 32 68 C 38 69 34 77 30 83 C 22 98 8 124 -9 140 C -22 153 -35 153 -30 143 C -24 129 -5 119 12 109 C 29 100 42 92 51 85 C 57 80 60 78 62 76 C 61 80 57 86 54 90" data-ms="500" data-width="2.19"/>
+      <path transform="translate(297 0)" d="M 0 90 C 7 81 20 65 30 66 C 41 67 29 85 18 94 C 7 104 -2 104 1 94 C 4 83 22 65 32 68 C 38 69 34 77 30 83 C 22 98 8 124 -9 140 C -22 153 -35 153 -30 143 C -24 129 -5 119 12 109 C 29 100 42 92 51 85 C 66 72 75 65 82 64 C 87 63 79 75 85 79 C 95 86 121 74 151 62" data-ms="630" data-width="2.19"/>
+    </g>
   </defs>
-  <text class="signature-face" x="0" y="100" font-size="144" fill="currentColor" mask="url(#signature-writing)">Hungg</text>
-  <circle class="signature-nib" r="1.65" fill="white" opacity="0"/>
+  <g id="signature-dry-ink" fill="currentColor"></g>
+  <text class="signature-face" x="0" y="100" font-size="144" fill="currentColor">Hungg</text>
+  <path id="signature-finish" d="M 448 62 C 470 53 491 38 490 23 C 489 12 478 6 462 12" data-ms="600" pathLength="1" fill="none" stroke="currentColor" stroke-width=".95" stroke-linecap="round" opacity=".84"/>
+  <path id="signature-pen" fill="url(#signature-wet-ink)" opacity="0"/>
+  <circle id="signature-nib" r="9.5" fill="url(#signature-nib-light)" opacity="0"/>
 </g>
 </svg>
 </div>
