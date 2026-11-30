@@ -1,0 +1,201 @@
+/* The cabinet and mug are one transparent studio render. The CRT is live HTML. */
+.learning-studio {
+  --studio-top: #f6f1e9;
+  --studio-wall: #f2effa;
+  --studio-floor: #dce5f1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding-bottom: clamp(17px, 2.3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 9% 4%, var(--studio-top), transparent 62%),
+    linear-gradient(166deg, var(--studio-wall) 24%, var(--studio-floor) 82%, var(--surface-2));
+  box-shadow: 0 5px 0 var(--violet-light);
+}
+html[data-theme="dark"] .learning-studio {
+  --studio-top: #373345;
+  --studio-wall: #252337;
+  --studio-floor: #34354e;
+}
+.learning-stage { overflow: hidden; overflow: clip; border-radius: 21px 21px 0 0; }
+.learning-set {
+  position: relative;
+  left: 50%;
+  width: min(96%, 56rem);
+  aspect-ratio: 1400 / 960;
+  transform: translateX(-50%);
+}
+.learning-hardware { display: block; width: 100%; height: 100%; user-select: none; pointer-events: none; }
+.crt-screen {
+  /* Front glass corners projected by the same orthographic camera as the WebP. */
+  position: absolute;
+  left: 34.27579%;
+  top: 20.45994%;
+  width: 40.23607%;
+  height: 42.72599%;
+  transform: matrix(1, .01854, 0, 1, 0, 0);
+  transform-origin: 0 0;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  border-radius: 5.2% / 6.8%;
+  color-scheme: light;
+  color: #242536;
+  background: #e4eadf;
+  font-family: 'Courier New', Courier, monospace;
+}
+.crt-screen::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgb(48 55 64 / 4%) 2px 3px),
+    linear-gradient(118deg, rgb(255 255 255 / 10%), transparent 50%);
+  box-shadow: inset 0 0 9px 2px rgb(32 38 48 / 27%);
+}
+.crt-retrace {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 19%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(transparent, rgb(251 255 233 / 50%), transparent);
+}
+.crt-scroll {
+  height: 100%;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #9899a0 #d9dfd6;
+}
+.crt-scroll:focus-visible { outline: 2px solid #494064; outline-offset: -4px; }
+.crt-panel { min-height: 100%; }
+.crt-titlebar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 7px;
+  padding: 6px 5.5% 5px;
+  border-bottom: 1px solid #6b7376;
+  background: #cdd7cf;
+  color: #30313c;
+  font-size: .75rem;
+  line-height: 1.2;
+}
+.crt-titlebar h3 { margin: 0; font: bold .875rem/1.25 'Courier New', Courier, monospace; }
+.crt-titlebar > span:last-child { white-space: nowrap; }
+.crt-rule {
+  flex: 1 1 8px;
+  height: 7px;
+  background: repeating-linear-gradient(to bottom, #828b87 0 1px, transparent 1px 3px);
+}
+.crt-page { padding: clamp(11px, 5cqw, 20px) 6%; }
+.crt-page h4 {
+  margin: 0 0 6px;
+  color: #202131;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: clamp(1.12rem, 7cqw, 1.58rem);
+  font-weight: 900;
+  line-height: 1.10;
+  letter-spacing: -.045em;
+}
+.crt-page p { margin: 0; font-size: clamp(.875rem, 4cqw, 1rem); line-height: 1.38; }
+.crt-page .crt-meta { margin: 0 0 .8em; font-weight: bold; font-size: clamp(.81rem, 3.6cqw, .91rem); }
+.crt-files {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.2rem), 1fr));
+  gap: 9px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.crt-files li {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: .875rem;
+  font-weight: bold;
+  line-height: 1.3;
+}
+.crt-files li::before {
+  content: '';
+  flex: 0 0 10px;
+  width: 10px;
+  height: 12px;
+  border: 1px solid #45484d;
+  background: linear-gradient(45deg, transparent 53%, #adb9b2 54%) top right / 4px 4px no-repeat,
+    linear-gradient(#79817c, #79817c) 2px 6px / 5px 1px no-repeat, #edf1e6;
+  box-shadow: 1px 1px #9ba39b;
+}
+.crt-page .crt-note { margin-top: 14px; padding-top: 9px; border-top: 1px dotted #7d847d; font-size: .78rem; line-height: 1.35; }
+
+.learning-keys {
+  order: 1;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  width: min(92%, 51rem);
+  margin: 0 auto;
+}
+.learning-key {
+  --sk-card: var(--surface);
+  --sk-ink: var(--ink-deep);
+  --sk-btn-line: var(--line-strong);
+  --sk-r: 7px;
+  --sk-bw: 1.5px;
+  --sk-btn-sh: inset 0 -2px 0 var(--line), 2px 3px 0 var(--violet-mid);
+  min-width: 0;
+}
+.learning-key.is-current { --sk-card: var(--violet-light); --sk-btn-sh: inset 0 -2px 0 var(--violet-mid), 2px 3px 0 var(--violet); }
+button.learning-key, sakuga-button.learning-key::part(button) {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  min-height: 47px;
+  align-items: center;
+  justify-content: center;
+  gap: .53em;
+  padding: 8px;
+  font: 850 clamp(.875rem, 1.22vw, 1rem)/1.13 'Nunito', system-ui, sans-serif;
+  text-align: center;
+}
+button.learning-key {
+  border: var(--sk-bw) solid var(--sk-btn-line);
+  border-radius: var(--sk-r);
+  color: var(--sk-ink);
+  background: var(--sk-card);
+  box-shadow: var(--sk-btn-sh);
+}
+.key-disk {
+  display: inline-block;
+  flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 1px 3px 1px 1px;
+  background: linear-gradient(currentColor, currentColor) center top / 5px 3px no-repeat,
+    linear-gradient(currentColor, currentColor) center bottom 1.5px / 6px 2px no-repeat;
+}
+@media (max-width: 780px) {
+  .learning-set { width: min(132%, 53rem); transform: translateX(-54.4%); }
+  .learning-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 37rem; }
+}
+@media (max-width: 560px) {
+  .learning-set { width: min(179%, 43rem); }
+  .learning-keys { gap: 8px; width: calc(100% - 22px); }
+  .learning-key .key-disk { flex-basis: 10px; width: 10px; height: 10px; }
+  .crt-titlebar { padding-inline: 6%; }
+}
+@media print {
+  .learning-studio, .learning-stage, .learning-set, .crt-screen, .crt-scroll {
+    position: static; display: block; width: auto; height: auto; aspect-ratio: auto;
+    overflow: visible; transform: none; border: 0; background: none; box-shadow: none;
+  }
+  .learning-hardware, .learning-keys, .crt-screen::after { display: none; }
+  .crt-panel[hidden] { display: block !important; }
+}

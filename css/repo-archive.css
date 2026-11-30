@@ -1,0 +1,142 @@
+.archive-masthead { align-items: center; }
+.archive-masthead p { margin: 0; }
+.repository-section .chapter-rule { margin: 14px 0 22px; }
+.repository-section .archive-intro { margin: 22px 0 0; }
+.archive-sequence {
+  --archive-window: clamp(18rem, min(64vw, 77vh), 45rem);
+  --archive-window: clamp(18rem, min(64vw, 77svh), 45rem);
+  overflow-anchor: none;
+}
+.archive-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 4px 0 16px;
+}
+.archive-toolbar .repo-filters { gap: 8px; margin: 0; }
+.archive-toolbar .filter { min-height: 40px; font-size: .85rem; }
+.archive-motion-tools { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .875rem; }
+.archive-pause {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+}
+.archive-pause:hover { border-color: var(--violet); }
+.archive-pause span { width: 10px; height: 11px; border-inline: 3px solid currentColor; }
+.archive-pause[data-paused] span {
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  border: 0;
+  border-block: 6px solid transparent;
+  border-left: 9px solid currentColor;
+}
+
+.archive-viewport {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 55%, var(--surface-2));
+}
+.archive-stage { position: relative; padding: clamp(10px, 1.5vw, 20px); }
+.archive-title {
+  position: relative;
+  z-index: 125;
+  margin: 0 0 clamp(14px, 2vw, 24px);
+  color: var(--ink-deep);
+  font: inherit;
+  font-size: clamp(1.8rem, 3.7vw, 3.3rem);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  text-align: center;
+  pointer-events: none;
+}
+.archive-title span { white-space: nowrap; }
+.archive-viewport:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+
+/* Only this native scrollport owns the extra distance that gathers the cards. */
+.archive-sequence.has-orbit .archive-viewport {
+  height: calc(var(--archive-window) + 2px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overflow-anchor: none;
+  overscroll-behavior-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--violet-mid) transparent;
+  scrollbar-gutter: stable both-edges;
+}
+.has-orbit .archive-scroll-track { position: relative; }
+.has-orbit .archive-scroll-track::after { content: ''; display: block; height: clamp(25rem, calc(var(--archive-window) * 1.25), 55rem); }
+.has-orbit .archive-stage {
+  position: sticky;
+  top: 0;
+  min-height: var(--archive-window);
+}
+.repo-grid { position: relative; gap: clamp(12px, 1.4vw, 18px); }
+.repo-grid .repo-card {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: clamp(160px, 21vh, 196px);
+  padding: clamp(14px, 1.55vw, 22px);
+  color: var(--ink);
+  transition: border-color .16s, box-shadow .16s;
+}
+.repo-grid .repo-card:hover, .repo-grid .repo-card:focus-visible {
+  transform: none;
+  border-color: var(--violet);
+  box-shadow: 5px 5px 0 var(--violet-mid);
+}
+.repo-grid .repo-card:focus-visible { outline: 3px solid var(--line-strong); outline-offset: 2px; }
+.repo-grid .repo-card h3 {
+  margin: .6em 0 .35em;
+  font-size: clamp(1.1rem, 1.65vw, 1.4rem);
+  letter-spacing: -.035em;
+  line-height: 1.1;
+}
+.repo-grid .repo-card > p { font-size: .86rem; line-height: 1.45; margin: 0 0 12px; }
+.repo-grid .repo-card-bottom { padding-top: 9px; gap: 7px; }
+.repo-grid .repo-link-label { white-space: nowrap; font-size: .78rem; }
+.repo-grid .repo-tech { font-size: .73rem; line-height: 1.3; }
+.repo-grid :is(.repo-kicker, .repo-number) { font-size: .69rem; line-height: 1.3; }
+
+.is-flying .repo-card { --wing-color: var(--violet-mid); will-change: transform; }
+.is-flying [data-repo-category="java"] { --wing-color: var(--pink); }
+.is-flying [data-repo-category="foundations"] { --wing-color: var(--violet); }
+.is-flying .repo-card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--archive-air, 0);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--wing-color) 44%, var(--surface)), var(--surface) 80%);
+  box-shadow: inset 0 3px 0 var(--wing-color);
+}
+@media (max-width: 780px) {
+  .archive-toolbar .filter { min-height: 36px; padding: 6px 11px; font-size: .8rem; }
+  .repo-grid .repo-card { min-height: 0; }
+}
+@media (max-width: 560px) {
+  .archive-title span { display: block; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .archive-sequence { --archive-window: clamp(12rem, 70vh, 20rem); }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .archive-motion-tools, .is-flying .repo-card::before, .has-orbit .archive-scroll-track::after { display: none; }
+  .archive-sequence.has-orbit .archive-viewport { height: auto; overflow: visible; scrollbar-gutter: auto; }
+  .has-orbit .archive-stage { position: relative; min-height: 0; }
+  .is-flying .repo-card, .archive-title { transform: none !important; will-change: auto; }
+}

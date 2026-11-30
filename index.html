@@ -12,9 +12,12 @@
 <link href="css/style.css" rel="stylesheet">
 <link href="css/signature-face.css" rel="stylesheet"/>
 <link href="css/creations.css" rel="stylesheet"/>
+<link href="css/repo-archive.css" rel="stylesheet"/>
+<link href="css/learning-computer.css" rel="stylesheet"/>
+<script defer src="js/repo-archive.js"></script>
 <script defer src="js/creations.js"></script>
 <link href="css/signature-intro.css" rel="stylesheet"/>
-<script defer="" src="js/vendor/progress/progress.js"></script><script defer="" src="js/vendor/button/button.js"></script><script defer="" src="js/vendor/toggle/toggle.js"></script><script defer="" src="js/vendor/tabs/tabs.js"></script><script defer="" src="js/script.js"></script><script defer="" src="js/interaction-fx.js"></script>
+<script defer="" src="js/vendor/progress/progress.js"></script><script defer="" src="js/vendor/button/button.js"></script><script defer="" src="js/vendor/toggle/toggle.js"></script><script defer="" src="js/vendor/tabs/tabs.js"></script><script defer="" src="js/script.js"></script><script defer="" src="js/learning-computer.js"></script><script defer="" src="js/interaction-fx.js"></script>
 <script>
 try {
   const ref = new URL(document.referrer);
@@ -256,26 +259,140 @@ window.hunggIntroWatchdog = setTimeout(() => {
   </div>
   <span class="gallery-status" role="status" aria-live="polite" aria-atomic="true"></span>
 </div></section>
-<section aria-labelledby="journey-heading" class="section shell" id="journey"><div class="section-heading reveal"><div><p class="eyebrow muted"><span class="section-number">03 /</span> <span>THE JOURNEY</span></p><h2 id="journey-heading">The learning path</h2></div><span class="section-aside">Coursework, practice, and shipped projects</span></div><div aria-hidden="true" class="chapter-rule">✧</div><div class="journey-grid"><div class="education-panel reveal"><div class="panel-meta"><span>EDUCATION</span><span>CURRENT</span></div><div class="timeline"><span aria-hidden="true" class="timeline-node"></span><h3>University of Science</h3><p>Second-year undergraduate · VNU-HCM</p><p class="timeline-description">Combining university studies with independent practice in Java, programming problems, data structures, and algorithms.</p></div></div><div class="skills-panel reveal"><div class="panel-meta"><span>LANGUAGES, TOOLS &amp; FOUNDATIONS</span><span>ACTIVE LEARNING</span></div>
-<div class="skill-groups">
-<div class="skill-group"><h4>PROGRAMMING</h4><div class="skills-list"><span>Java</span><span>JavaScript</span><span>C</span><span>C++</span><span>HTML</span><span>CSS</span></div></div>
-<div class="skill-group"><h4>WEB &amp; DEVELOPMENT</h4><div class="skills-list"><span>HTML Canvas</span><span>Responsive Design</span><span>DOM</span><span>Leaflet</span><span>Git</span><span>GitHub Pages</span></div></div>
-<div class="skill-group"><h4>TOOLS &amp; FOUNDATIONS</h4><div class="skills-list"><span>Gradle</span><span>JUnit 5 (configured)</span><span>Data Structures</span><span>Algorithms</span><span>Problem Solving</span></div></div>
-</div>
-<p class="skills-note">These are technologies used or studied in public projects, not professional certifications. JUnit 5 is listed as configured rather than as proven test coverage.</p>
-</div></div></section>
+<section aria-labelledby="journey-heading" class="section shell" id="journey">
+  <div class="section-heading reveal">
+    <div><p class="eyebrow muted"><span class="section-number">03 /</span> <span>THE JOURNEY</span></p><h2 id="journey-heading">The learning path</h2></div>
+    <span class="section-aside">Coursework, practice, and shipped projects</span>
+  </div>
+  <div aria-hidden="true" class="chapter-rule">✧</div>
+  <div class="learning-studio" id="learning-computer">
+    <div class="learning-keys" aria-label="Learning path topics" role="tablist" hidden>
+      <button class="learning-key" type="button" data-topic="education" role="tab" aria-controls="learning-education" aria-selected="true"><span class="key-disk" aria-hidden="true"></span>Education</button>
+      <button class="learning-key" type="button" data-topic="programming" role="tab" aria-controls="learning-programming" aria-selected="false"><span class="key-disk" aria-hidden="true"></span>Programming</button>
+      <button class="learning-key" type="button" data-topic="web" role="tab" aria-controls="learning-web" aria-selected="false"><span class="key-disk" aria-hidden="true"></span>Web &amp; Development</button>
+      <button class="learning-key" type="button" data-topic="tools" role="tab" aria-controls="learning-tools" aria-selected="false"><span class="key-disk" aria-hidden="true"></span>Tool &amp; Foundations</button>
+    </div>
+    <div class="learning-stage">
+      <div class="learning-set">
+        <img class="learning-hardware" src="assets/journey/retro-computer.webp" width="1400" height="960" alt="" loading="lazy" decoding="async">
+        <div class="crt-screen" id="learning-screen">
+          <i aria-hidden="true" class="crt-retrace"></i>
+          <div class="crt-scroll" tabindex="0" role="group" aria-label="Computer screen">
+            <div class="crt-panel" id="learning-education" role="tabpanel" aria-label="Education">
+              <div class="crt-titlebar"><h3>Education</h3><span class="crt-rule" aria-hidden="true"></span><span>Current</span></div>
+              <div class="crt-page">
+                <h4>University of Science</h4>
+                <p class="crt-meta">Second-year undergraduate · VNU-HCM</p>
+                <p>Combining university studies with independent practice in Java, programming problems, data structures, and algorithms.</p>
+              </div>
+            </div>
+            <div class="crt-panel" id="learning-programming" role="tabpanel" aria-label="Programming">
+              <div class="crt-titlebar"><h3>Programming</h3><span class="crt-rule" aria-hidden="true"></span><span>Active learning</span></div>
+              <div class="crt-page">
+                <ul class="crt-files" aria-label="Programming languages"><li>Java</li><li>JavaScript</li><li>C</li><li>C++</li><li>HTML</li><li>CSS</li></ul>
+              </div>
+            </div>
+            <div class="crt-panel" id="learning-web" role="tabpanel" aria-label="Web and development">
+              <div class="crt-titlebar"><h3>Web &amp; Development</h3><span class="crt-rule" aria-hidden="true"></span><span>Active learning</span></div>
+              <div class="crt-page">
+                <ul class="crt-files" aria-label="Web and development skills"><li>HTML Canvas</li><li>Responsive Design</li><li>DOM</li><li>Leaflet</li><li>Git</li><li>GitHub Pages</li></ul>
+              </div>
+            </div>
+            <div class="crt-panel" id="learning-tools" role="tabpanel" aria-label="Tools and foundations">
+              <div class="crt-titlebar"><h3>Tools &amp; Foundations</h3><span class="crt-rule" aria-hidden="true"></span><span>Active learning</span></div>
+              <div class="crt-page">
+                <ul class="crt-files" aria-label="Tools and foundations"><li>Gradle</li><li>JUnit 5 (configured)</li><li>Data Structures</li><li>Algorithms</li><li>Problem Solving</li></ul>
+                <p class="crt-note">These are technologies used or studied in public projects, not professional certifications. JUnit 5 is listed as configured rather than as proven test coverage.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <section aria-labelledby="repositories-heading" class="section repository-section" id="repositories">
 <div class="shell">
-<div class="section-heading reveal"><div><p class="eyebrow muted"><span class="section-number">04 /</span><span>THE CODE ARCHIVE</span></p><h2 id="repositories-heading">Beyond the showcase</h2></div><p class="section-aside">Projects that trace how I learn and build</p></div>
+<div class="section-heading archive-masthead reveal"><p class="eyebrow muted"><span class="section-number">04 /</span><span>THE CODE ARCHIVE</span></p><p class="section-aside">Projects that trace how I learn and build</p></div>
 <div aria-hidden="true" class="chapter-rule">✧</div>
-<p class="archive-intro reveal">Not every repository is a polished product. These selected public projects document my ongoing practice in Java, data structures, algorithms, and programming fundamentals.</p>
-<div aria-label="Filter repositories" class="repo-filters reveal" role="group">
-<button aria-pressed="true" class="filter is-active" data-repo-filter="all" type="button">All repositories</button>
-<button aria-pressed="false" class="filter" data-repo-filter="java" type="button">Java</button>
-<button aria-pressed="false" class="filter" data-repo-filter="algorithms" type="button">Algorithms</button>
-<button aria-pressed="false" class="filter" data-repo-filter="foundations" type="button">Foundations</button>
+<div class="archive-sequence">
+  <div class="archive-toolbar">
+    <div aria-label="Filter repositories" class="repo-filters" role="group">
+      <button aria-pressed="true" class="filter is-active" aria-controls="repo-grid" data-repo-filter="all" type="button">All repositories</button>
+      <button aria-pressed="false" class="filter" aria-controls="repo-grid" data-repo-filter="java" type="button">Java</button>
+      <button aria-pressed="false" class="filter" aria-controls="repo-grid" data-repo-filter="algorithms" type="button">Algorithms</button>
+      <button aria-pressed="false" class="filter" aria-controls="repo-grid" data-repo-filter="foundations" type="button">Foundations</button>
+    </div>
+    <div class="archive-motion-tools" hidden>
+      <span id="archive-scroll-hint">Scroll inside the orbit to form the grid.</span>
+      <button class="archive-pause" type="button" aria-controls="repo-grid" aria-label="Pause orbit" title="Pause orbit"><span aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <div class="archive-viewport" role="group" aria-labelledby="repositories-heading">
+    <div class="archive-scroll-track">
+      <div class="archive-stage">
+        <h2 id="repositories-heading" class="archive-title"><span>Beyond the</span> <span>showcase</span></h2>
+        <div class="repo-grid" id="repo-grid">
+          <a class="repo-card" data-repo-category="java" href="https://github.com/hung190207/Learning_Java" target="_blank" rel="noopener noreferrer" aria-label="View Learning_Java on GitHub">
+            <div class="repo-card-top"><span class="repo-number">01 / 09</span><span class="repo-kicker">JAVA · PRACTICE</span></div>
+            <h3>Learning_Java</h3>
+            <p>Java exercises, LeetCode solutions, and a Gradle project configured with JUnit Jupiter.</p>
+            <div class="repo-card-bottom"><span class="repo-tech">Java / Gradle / JUnit 5</span><span class="repo-link-label">Repository ↗</span></div>
+          </a>
+          <a class="repo-card" data-repo-category="algorithms" href="https://github.com/hung190207/CLRS" target="_blank" rel="noopener noreferrer" aria-label="View CLRS on GitHub">
+            <div class="repo-card-top"><span class="repo-number">02 / 09</span><span class="repo-kicker">ALGORITHMS</span></div>
+            <h3>CLRS</h3>
+            <p>Study notes and exercise solutions inspired by Introduction to Algorithms.</p>
+            <div class="repo-card-bottom"><span class="repo-tech">Algorithms / Analysis</span><span class="repo-link-label">Repository ↗</span></div>
+          </a>
+          <a class="repo-card" data-repo-category="algorithms" href="https://github.com/hung190207/Learning-data-structure" target="_blank" rel="noopener noreferrer" aria-label="View Learning-data-structure on GitHub">
+            <div class="repo-card-top"><span class="repo-number">03 / 09</span><span class="repo-kicker">DATA STRUCTURES</span></div>
+            <h3>Learning-data-structure</h3>
+            <p>Programming exercises and notes while studying The Algorithm Design Manual.</p>
+            <div class="repo-card-bottom"><span class="repo-tech">Java / Data Structures</span><span class="repo-link-label">Repository ↗</span></div>
+          </a>
+          <a class="repo-card" data-repo-category="algorithms" href="https://github.com/hung190207/leetcode_by_C" target="_blank" rel="noopener noreferrer" aria-label="View leetcode_by_C on GitHub">
+            <div class="repo-card-top"><span class="repo-number">04 / 09</span><span class="repo-kicker">PROBLEM SOLVING</span></div>
+            <h3>leetcode_by_C</h3>
+            <p>A collection of LeetCode practice solutions written in C.</p>
+            <div class="repo-card-bottom"><span class="repo-tech">C / Algorithms</span><span class="repo-link-label">Repository ↗</span></div>
+          </a>
+          <a class="repo-card" data-repo-category="java" href="https://github.com/hung190207/Playground" target="_blank" rel="noopener noreferrer" aria-label="View Playground on GitHub">
+            <div class="repo-card-top"><span class="repo-number">05 / 09</span><span class="repo-kicker">MINI PROJECTS</span></div>
+            <h3>Playground</h3>
+            <p>Early Java projects and programming experiments, including Tic-Tac-Toe.</p>
+            <div class="repo-card-bottom"><span class="repo-tech">Java / Game Logic</span><span class="repo-link-label">Repository ↗</span></div>
+          </a>
+          <a class="repo-card" data-repo-category="algorithms" href="https://github.com/hung190207/CodeTour25" target="_blank" rel="noopener noreferrer" aria-label="View CodeTour25 on GitHub">
+            <div class="repo-card-top"><span class="repo-number">06 / 09</span><span class="repo-kicker">PROGRAMMING PRACTICE</span></div>
+            <h3>CodeTour25</h3>
+            <p>A personal repository for CodeTour programming exercises.</p>
+            <div class="repo-card-bottom"><span class="repo-tech">Problem Solving</span><span class="repo-link-label">Repository ↗</span></div>
+          </a>
+          <a class="repo-card" data-repo-category="foundations" href="https://github.com/hung190207/2D_Array_learning" target="_blank" rel="noopener noreferrer" aria-label="View 2D_Array_learning on GitHub">
+            <div class="repo-card-top"><span class="repo-number">07 / 09</span><span class="repo-kicker">LANGUAGE FOUNDATIONS</span></div>
+            <h3>2D_Array_learning</h3>
+            <p>C++ exercises focused on two-dimensional arrays and basic operations.</p>
+            <div class="repo-card-bottom"><span class="repo-tech">C++ / Arrays</span><span class="repo-link-label">Repository ↗</span></div>
+          </a>
+          <a class="repo-card" data-repo-category="foundations" href="https://github.com/hung190207/HTDP" target="_blank" rel="noopener noreferrer" aria-label="View HTDP on GitHub">
+            <div class="repo-card-top"><span class="repo-number">08 / 09</span><span class="repo-kicker">FUNCTIONAL PROGRAMMING</span></div>
+            <h3>HTDP</h3>
+            <p>Learning exercises related to How to Design Programs and Racket.</p>
+            <div class="repo-card-bottom"><span class="repo-tech">Racket / Learning</span><span class="repo-link-label">Repository ↗</span></div>
+          </a>
+          <a class="repo-card" data-repo-category="foundations" href="https://github.com/hung190207/learn-web" target="_blank" rel="noopener noreferrer" aria-label="View learn-web on GitHub">
+            <div class="repo-card-top"><span class="repo-number">09 / 09</span><span class="repo-kicker">EARLY PRACTICE</span></div>
+            <h3>learn-web</h3>
+            <p>Foundational HTML and web development experiments.</p>
+            <div class="repo-card-bottom"><span class="repo-tech">HTML / Web Basics</span><span class="repo-link-label">Repository ↗</span></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
-<div class="repo-grid" id="repo-grid"><article class="repo-card reveal" data-repo-category="java"><div class="repo-card-top"><span class="repo-number">01 / 09</span><span class="repo-kicker">JAVA · PRACTICE</span></div><h3>Learning_Java</h3><p>Java exercises, LeetCode solutions, and a Gradle project configured with JUnit Jupiter.</p><div class="repo-card-bottom"><span class="repo-tech">Java / Gradle / JUnit 5</span><a aria-label="View Learning_Java on GitHub" href="https://github.com/hung190207/Learning_Java" rel="noopener noreferrer" target="_blank">Repository ↗</a></div></article><article class="repo-card reveal" data-repo-category="algorithms"><div class="repo-card-top"><span class="repo-number">02 / 09</span><span class="repo-kicker">ALGORITHMS</span></div><h3>CLRS</h3><p>Study notes and exercise solutions inspired by Introduction to Algorithms.</p><div class="repo-card-bottom"><span class="repo-tech">Algorithms / Analysis</span><a aria-label="View CLRS on GitHub" href="https://github.com/hung190207/CLRS" rel="noopener noreferrer" target="_blank">Repository ↗</a></div></article><article class="repo-card reveal" data-repo-category="algorithms"><div class="repo-card-top"><span class="repo-number">03 / 09</span><span class="repo-kicker">DATA STRUCTURES</span></div><h3>Learning-data-structure</h3><p>Programming exercises and notes while studying The Algorithm Design Manual.</p><div class="repo-card-bottom"><span class="repo-tech">Java / Data Structures</span><a aria-label="View Learning-data-structure on GitHub" href="https://github.com/hung190207/Learning-data-structure" rel="noopener noreferrer" target="_blank">Repository ↗</a></div></article><article class="repo-card reveal" data-repo-category="algorithms"><div class="repo-card-top"><span class="repo-number">04 / 09</span><span class="repo-kicker">PROBLEM SOLVING</span></div><h3>leetcode_by_C</h3><p>A collection of LeetCode practice solutions written in C.</p><div class="repo-card-bottom"><span class="repo-tech">C / Algorithms</span><a aria-label="View leetcode_by_C on GitHub" href="https://github.com/hung190207/leetcode_by_C" rel="noopener noreferrer" target="_blank">Repository ↗</a></div></article><article class="repo-card reveal" data-repo-category="java"><div class="repo-card-top"><span class="repo-number">05 / 09</span><span class="repo-kicker">MINI PROJECTS</span></div><h3>Playground</h3><p>Early Java projects and programming experiments, including Tic-Tac-Toe.</p><div class="repo-card-bottom"><span class="repo-tech">Java / Game Logic</span><a aria-label="View Playground on GitHub" href="https://github.com/hung190207/Playground" rel="noopener noreferrer" target="_blank">Repository ↗</a></div></article><article class="repo-card reveal" data-repo-category="algorithms"><div class="repo-card-top"><span class="repo-number">06 / 09</span><span class="repo-kicker">PROGRAMMING PRACTICE</span></div><h3>CodeTour25</h3><p>A personal repository for CodeTour programming exercises.</p><div class="repo-card-bottom"><span class="repo-tech">Problem Solving</span><a aria-label="View CodeTour25 on GitHub" href="https://github.com/hung190207/CodeTour25" rel="noopener noreferrer" target="_blank">Repository ↗</a></div></article><article class="repo-card reveal" data-repo-category="foundations"><div class="repo-card-top"><span class="repo-number">07 / 09</span><span class="repo-kicker">LANGUAGE FOUNDATIONS</span></div><h3>2D_Array_learning</h3><p>C++ exercises focused on two-dimensional arrays and basic operations.</p><div class="repo-card-bottom"><span class="repo-tech">C++ / Arrays</span><a aria-label="View 2D_Array_learning on GitHub" href="https://github.com/hung190207/2D_Array_learning" rel="noopener noreferrer" target="_blank">Repository ↗</a></div></article><article class="repo-card reveal" data-repo-category="foundations"><div class="repo-card-top"><span class="repo-number">08 / 09</span><span class="repo-kicker">FUNCTIONAL PROGRAMMING</span></div><h3>HTDP</h3><p>Learning exercises related to How to Design Programs and Racket.</p><div class="repo-card-bottom"><span class="repo-tech">Racket / Learning</span><a aria-label="View HTDP on GitHub" href="https://github.com/hung190207/HTDP" rel="noopener noreferrer" target="_blank">Repository ↗</a></div></article><article class="repo-card reveal" data-repo-category="foundations"><div class="repo-card-top"><span class="repo-number">09 / 09</span><span class="repo-kicker">EARLY PRACTICE</span></div><h3>learn-web</h3><p>Foundational HTML and web development experiments.</p><div class="repo-card-bottom"><span class="repo-tech">HTML / Web Basics</span><a aria-label="View learn-web on GitHub" href="https://github.com/hung190207/learn-web" rel="noopener noreferrer" target="_blank">Repository ↗</a></div></article></div>
+<p class="archive-intro reveal">Not every repository is a polished product. These selected public projects document my ongoing practice in Java, data structures, algorithms, and programming fundamentals.</p>
 <div class="archive-footer reveal"><span>Selected public repositories · Learning projects, not employment experience</span><a class="inline-link" href="https://github.com/hung190207?tab=repositories" rel="noopener noreferrer" target="_blank">Browse all public repositories ↗</a></div>
 </div></section><section aria-labelledby="contact-heading" class="section shell contact-section" id="contact"><div class="contact-card reveal"><div aria-hidden="true" class="contact-shape"></div><p class="eyebrow"><span class="pulse-dot"></span><span>THE FINAL PAGE / FOR NOW</span></p><h2 id="contact-heading">The next chapter awaits.</h2><p>Explore my public code, review my projects, or get in touch about student opportunities and collaborations.</p><div class="contact-actions"><a class="button button-primary" href="https://github.com/hung190207" rel="noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a><button class="button button-outline" id="copy-portfolio" type="button"><span>Copy portfolio link</span> <span aria-hidden="true">⧉</span></button></div><p aria-live="polite" class="copy-feedback" id="copy-feedback" role="status"></p></div></section>
 </main>
